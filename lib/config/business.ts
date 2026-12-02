@@ -1,0 +1,81 @@
+export type CompanyDetails = {
+  legalName: string
+  seat: string
+  registryNumber: string
+  taxNumber: string
+  registryAuthority: string
+  representative: string
+  contactEmail: string
+  dataProtectionContact: string
+  hostingProvider: string
+  hostingAddress: string
+  dataRecipients: string
+  retentionPeriod: string
+}
+
+export type ServiceDetails = {
+  serviceAreas: string[]
+  hoursText: string
+  priceNote: string
+}
+
+export type BusinessConfig = {
+  previewMode: boolean
+  brandName: string
+  siteUrl: string
+  fallbackPhoneE164: string
+  company: CompanyDetails
+  service: ServiceDetails
+}
+
+// Keep previewMode true until the phone number, legal details, and confirmed service data are in place.
+export const businessConfig: BusinessConfig = {
+  previewMode: true,
+  brandName: 'Lefolyó Segítség',
+  siteUrl: '',
+  fallbackPhoneE164: '',
+  company: {
+    legalName: '',
+    seat: '',
+    registryNumber: '',
+    taxNumber: '',
+    registryAuthority: '',
+    representative: '',
+    contactEmail: '',
+    dataProtectionContact: '',
+    hostingProvider: '',
+    hostingAddress: '',
+    dataRecipients: '',
+    retentionPeriod: '',
+  },
+  service: {
+    serviceAreas: [],
+    hoursText: '',
+    priceNote: '',
+  },
+}
+
+export const companyFieldLabels: Record<keyof CompanyDetails, string> = {
+  legalName: 'cégnév',
+  seat: 'székhely',
+  registryNumber: 'cégjegyzékszám',
+  taxNumber: 'adószám',
+  registryAuthority: 'nyilvántartó hatóság',
+  representative: 'képviselő neve',
+  contactEmail: 'kapcsolattartó e-mail-cím',
+  dataProtectionContact: 'adatvédelmi kapcsolattartó',
+  hostingProvider: 'tárhely-szolgáltató neve',
+  hostingAddress: 'tárhely-szolgáltató címe',
+  dataRecipients: 'adatok címzettjei',
+  retentionPeriod: 'adatok megőrzési ideje',
+}
+
+export function missingCompanyFieldLabels(company: CompanyDetails): string[] {
+  return (Object.keys(companyFieldLabels) as (keyof CompanyDetails)[])
+    .filter((key) => company[key].trim() === '')
+    .map((key) => companyFieldLabels[key])
+}
+
+export function getSiteOrigin(): string {
+  return businessConfig.siteUrl.replace(/\/$/, '')
+}

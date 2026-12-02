@@ -1,0 +1,19 @@
+import { CallButton } from '@/components/call-button'
+
+export function FinalCta() {
+  return (
+    <section aria-labelledby="final-cta-title" className="bg-ink text-canvas">
+      <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-8 px-5 py-16 md:flex-row md:items-center md:justify-between md:px-8 md:py-20">
+        <div className="max-w-2xl">
+          <h2 id="final-cta-title" className="font-display text-4xl font-semibold tracking-tight md:text-5xl">
+            Mondja el, hol áll a víz.
+          </h2>
+          <p className="mt-4 text-lg text-canvas/80">
+            Telefonon egyeztetjük a helyszínt, a tünetet és a várható díjat.
+          </p>
+        </div>
+        <CallButton placement="final-cta" className="shrink-0" />
+      </div>
+    </section>
+  )
+}
