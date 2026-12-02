@@ -1,12 +1,6 @@
 import { CallButton } from '@/components/call-button'
 import { formatPriceAmount, getVisiblePriceNotes, getVisibleServicePrices } from '@/lib/config/prices'
 
-const pricingGuidance = [
-  { label: 'Teljes ár', text: 'A munka előtt, a jóváhagyás előtt közöljük.' },
-  { label: 'Kiszállási díj', text: 'Telefonon egyeztetjük a település és a helyszín alapján.' },
-  { label: 'Felárak', text: 'Felárat és kivételt a munka előtt, egyeztetés után közlünk.' },
-]
-
 export function PriceList() {
   const prices = getVisibleServicePrices()
   const notes = getVisiblePriceNotes()
@@ -18,46 +12,36 @@ export function PriceList() {
           Duguláselhárítás árak
         </h2>
         <p className="mt-5 max-w-2xl leading-relaxed text-muted-ink">
-          Az árakat bruttó forintban közöljük, a kiszállási díjjal és a felárakkal együtt.
+          A feltüntetett összegek indulóárak. A végösszegről, a kiszállási díjról és az esetleges felárakról telefonon
+          egyeztethet.
         </p>
 
-        {prices.length > 0 ? (
-          <ul className="mt-10 divide-y divide-line border-y border-line">
-            {prices.map((price) => (
-              <li
-                key={price.name}
-                className="flex flex-col gap-3 py-6 md:flex-row md:items-start md:justify-between md:gap-10"
-              >
-                <div>
-                  <h3 className="text-lg font-bold">{price.name}</h3>
-                  {price.inclusions.length > 0 && (
-                    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted-ink">
-                      {price.inclusions.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-                <p className="font-display text-2xl font-extrabold tabular-nums">
-                  {price.amount ? formatPriceAmount(price.amount) : null}
-                  <span className="block text-sm font-medium text-muted-ink">bruttó, {price.unit}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="mt-10 max-w-2xl">
-            <p className="text-lg font-semibold">Az árlista egyeztetés alatt áll.</p>
-            <ul className="mt-6 divide-y divide-line border-y border-line">
-              {pricingGuidance.map((item) => (
-                <li key={item.label} className="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
-                  <span className="font-bold sm:w-40 sm:shrink-0">{item.label}</span>
-                  <span className="leading-relaxed text-muted-ink">{item.text}</span>
-                </li>
+        <div className="mt-10 overflow-x-auto border-y border-line">
+          <table className="w-full text-left">
+            <thead>
+              <tr className="border-b border-line">
+                <th scope="col" className="py-4 pr-4 text-sm font-bold">
+                  Szolgáltatás
+                </th>
+                <th scope="col" className="py-4 text-right text-sm font-bold">
+                  Ár
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {prices.map((price) => (
+                <tr key={price.name}>
+                  <td className="py-4 pr-4 leading-snug">{price.name}</td>
+                  <td className="whitespace-nowrap py-4 text-right">
+                    <strong className="font-display text-xl font-extrabold tabular-nums">
+                      {formatPriceAmount(price.amount)}
+                    </strong>
+                  </td>
+                </tr>
               ))}
-            </ul>
-          </div>
-        )}
+            </tbody>
+          </table>
+        </div>
 
         {notes.length > 0 && (
           <ul className="mt-10 space-y-6">
