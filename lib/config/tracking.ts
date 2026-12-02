@@ -2,7 +2,7 @@ import { isValidE164 } from '@/lib/phone'
 import { businessConfig } from './business'
 
 export const trackingConfig = {
-  consentCookieName: 'lfs_consent',
+  consentCookieName: 'lfs_consent_v2',
   // "AW-" plus digits. Empty keeps every Google script and consent control hidden.
   googleAdsId: '',
   // Optional direct conversion label; used only with googleAdsId and granted consent.
@@ -14,7 +14,7 @@ export const trackingConfig = {
 const GOOGLE_ADS_ID_PATTERN = /^AW-\d+$/
 const CONVERSION_LABEL_PATTERN = /^[A-Za-z0-9_-]+$/
 
-export const isTrackingConfigured = GOOGLE_ADS_ID_PATTERN.test(trackingConfig.googleAdsId)
+export const isTrackingConfigured = !businessConfig.previewMode && GOOGLE_ADS_ID_PATTERN.test(trackingConfig.googleAdsId)
 
 export const isDirectConversionActive =
   isTrackingConfigured &&

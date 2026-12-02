@@ -33,8 +33,8 @@ const deniedConsent = {
 const grantedConsent = {
   ad_storage: 'granted',
   ad_user_data: 'granted',
-  ad_personalization: 'granted',
-  analytics_storage: 'granted',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
 } as const
 
 declare global {
@@ -119,7 +119,7 @@ async function performGrant(awId: string): Promise<void> {
 
     window.gtag?.('js', new Date())
     window.gtag?.('consent', 'update', grantedConsent)
-    window.gtag?.('config', awId, { send_page_view: true })
+    window.gtag?.('config', awId, { send_page_view: false, allow_ad_personalization_signals: false })
 
     if (isCallConversionActive) {
       window.gtag?.('config', awId, {

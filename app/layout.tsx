@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next'
-import { ConsentManager } from '@/components/consent-manager'
 import { MobileCallBar } from '@/components/mobile-call-bar'
 import { PreviewNotice } from '@/components/preview-notice'
 import { SiteFooter } from '@/components/site-footer'
@@ -51,7 +50,6 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <MobileCallBar />
-        <ConsentManager />
       </body>
     </html>
   )

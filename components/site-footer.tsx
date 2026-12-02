@@ -1,3 +1,4 @@
+import { ConsentManager } from '@/components/consent-manager'
 import Link from 'next/link'
 import { CallButton } from '@/components/call-button'
 import { businessConfig } from '@/lib/config/business'
@@ -22,6 +23,7 @@ export function SiteFooter() {
                 Adatkezelés
               </Link>
             </li>
+          <li><ConsentManager /></li>
           </ul>
         </nav>
       </div>

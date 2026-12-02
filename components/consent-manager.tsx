@@ -1,107 +1,76 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import useSWR from 'swr'
+import { useEffect, useRef, useState } from 'react'
+import { businessConfig } from '@/lib/config/business'
 import { isTrackingConfigured } from '@/lib/config/tracking'
-import {
-  CONSENT_KEY,
-  grantTracking,
-  readConsentCookie,
-  withdrawTracking,
-  writeConsentCookie,
-  type ConsentState,
-} from '@/lib/tracking/google'
+import { grantTracking, readConsentCookie, withdrawTracking, writeConsentCookie, type ConsentState } from '@/lib/tracking/google'
 
-const SETUP_FAILED_MESSAGE =
-  'A követés most nem indítható el. A telefonos hívás a közvetlen számmal működik.'
+const trackingAvailable = isTrackingConfigured && !businessConfig.previewMode
+const action = 'min-h-11 rounded-md border border-line px-3 py-2 text-sm font-semibold hover:bg-mint/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
 
 export function ConsentManager() {
-  const { data: consent, mutate: setConsent } = useSWR<ConsentState>(
-    isTrackingConfigured ? CONSENT_KEY : null,
-    readConsentCookie,
-    { fallbackData: 'unknown', revalidateOnFocus: false },
-  )
-  const [isOpen, setIsOpen] = useState(false)
-  const [status, setStatus] = useState('')
+  const [open, setOpen] = useState(false)
+  const [custom, setCustom] = useState(false)
+  const [ads, setAds] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
+
+  function startTracking() {
+    if (trackingAvailable) void grantTracking().catch(() => undefined)
+  }
 
   useEffect(() => {
-    if (consent !== 'granted') return
-    grantTracking().catch(() => setStatus(SETUP_FAILED_MESSAGE))
-  }, [consent])
+    const saved = readConsentCookie()
+    if (saved === 'granted') startTracking()
+    if (saved === 'unknown' && (trackingAvailable || businessConfig.previewMode)) setOpen(true)
+  }, [])
 
-  if (!isTrackingConfigured) return null
+  function showSettings() {
+    setAds(readConsentCookie() === 'granted')
+    setCustom(false)
+    setOpen(true)
+    requestAnimationFrame(() => heading.current?.focus())
+  }
 
-  async function acceptTracking() {
-    try {
-      await grantTracking()
-      writeConsentCookie('granted')
-      await setConsent('granted', { revalidate: false })
-      setStatus('')
-      setIsOpen(false)
-    } catch {
-      writeConsentCookie('denied')
-      await setConsent('denied', { revalidate: false })
-      setStatus(SETUP_FAILED_MESSAGE)
-      setIsOpen(true)
+  function closePanel() {
+    const restoreFocus = document.activeElement?.closest('#suti-beallitasok') !== null
+    setOpen(false)
+    if (restoreFocus) requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }))
+  }
+
+  function save(choice: Exclude<ConsentState, 'unknown'>) {
+    const wasGranted = readConsentCookie() === 'granted'
+    writeConsentCookie(choice)
+    if (choice === 'granted') startTracking()
+    else if (trackingAvailable && wasGranted) {
+      withdrawTracking()
+      window.location.reload()
+      return
     }
+    closePanel()
   }
-
-  async function declineTracking() {
-    withdrawTracking()
-    writeConsentCookie('denied')
-    await setConsent('denied', { revalidate: false })
-    setStatus('')
-    setIsOpen(false)
-  }
-
-  const isDecided = consent !== 'unknown'
-  const isPanelVisible = !isDecided || isOpen
 
   return (
     <>
-      {isPanelVisible && (
-        <section
-          aria-labelledby="consent-title"
-          className="fixed inset-x-4 bottom-[calc(6.25rem+env(safe-area-inset-bottom))] z-50 rounded-md border border-line bg-canvas p-5 shadow-lg md:inset-x-auto md:right-6 md:bottom-6 md:max-w-md"
-        >
-          <h2 id="consent-title" className="text-base font-semibold">
-            Hirdetési és mérési követés
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-ink">
-            Google-hirdetési és mérési szkriptet csak az Ön hozzájárulásával töltünk be. Elutasítás esetén a telefonos
-            hívás a közvetlen számmal működik.
-          </p>
-          {status && (
-            <p role="status" className="mt-3 text-sm font-medium">
-              {status}
-            </p>
+      <button ref={trigger} type="button" className="underline underline-offset-4" onClick={showSettings} aria-expanded={open} aria-controls={open ? 'suti-beallitasok' : undefined}>Sütibeállítások</button>
+      {open && (
+        <section id="suti-beallitasok" aria-labelledby="suti-cim" className="fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-40 mx-auto max-h-[60dvh] max-w-xl overflow-y-auto rounded-lg border border-line bg-canvas p-4 text-ink shadow-lg md:bottom-5" onKeyDown={(event) => { if (event.key === 'Escape') closePanel() }}>
+          <h2 id="suti-cim" ref={heading} tabIndex={-1} className="text-base font-bold">Sütik és hirdetési mérés</h2>
+          <p className="mt-1 text-sm">A hirdetések eredményességének méréséhez az Ön engedélyét kérjük. A telefonos kapcsolatfelvétel minden beállítással működik. <a className="underline" href="/adatkezeles#sutik">Részletek a sütikről</a></p>
+          {businessConfig.previewMode && <p className="mt-1 text-sm">Bemutató mód. A választás kipróbálható, a hirdetési mérés ki van kapcsolva.</p>}
+          {custom && (
+            <div className="mt-3 border-t border-line pt-3 text-sm">
+              <p>A szükséges beállítási süti megjegyzi a választását.</p>
+              <label className="mt-2 flex items-center gap-2"><input type="checkbox" checked={ads} onChange={(event) => setAds(event.target.checked)} /> Hirdetési konverziómérés · Google Ads</label>
+              <button type="button" className={action + ' mt-2'} onClick={() => save(ads ? 'granted' : 'denied')}>Beállítások mentése</button>
+            </div>
           )}
-          <div className="mt-4 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={acceptTracking}
-              className="rounded-md bg-lime px-4 py-2.5 text-sm font-semibold text-ink hover:bg-lime-hover"
-            >
-              Elfogadom
-            </button>
-            <button
-              type="button"
-              onClick={declineTracking}
-              className="rounded-md border border-ink px-4 py-2.5 text-sm font-semibold text-ink hover:bg-line"
-            >
-              Elutasítom
-            </button>
+          <div className="mt-3 grid gap-2 sm:grid-cols-3">
+            <button type="button" className={action} onClick={() => save('granted')}>Elfogadom</button>
+            <button type="button" className={action} onClick={() => save('denied')}>Elutasítom</button>
+            <button type="button" className={action} aria-expanded={custom} onClick={() => setCustom(!custom)}>Testreszabás</button>
           </div>
         </section>
-      )}
-      {isDecided && !isOpen && (
-        <button
-          type="button"
-          onClick={() => setIsOpen(true)}
-          className="fixed bottom-[calc(6.25rem+env(safe-area-inset-bottom))] left-4 z-40 rounded-md border border-line bg-canvas px-3 py-2 text-xs font-medium hover:bg-line md:bottom-6 md:left-6"
-        >
-          Követési beállítások
-        </button>
       )}
     </>
   )

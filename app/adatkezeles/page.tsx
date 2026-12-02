@@ -66,15 +66,21 @@ export default function AdatkezelesPage() {
         <p className="mt-4 text-muted-ink">A telefonhívásokat nem rögzítjük.</p>
       </section>
 
-      <section>
-        <h2 className="font-display text-2xl font-semibold">Hirdetési és mérési követés</h2>
-        <p className="mt-4 text-muted-ink">
-          Követőszkriptet alapértelmezetten nem töltünk be. Ha a Google-hirdetési azonosító be van állítva, a szkriptet
-          csak az Ön hozzájárulásával indítjuk. A döntést a lfs_consent nevű, 180 napig érvényes süti tárolja, és bármikor
-          módosítható. Hozzájárulás nélkül nem írunk azonosítót. Az UTM-paraméterek közül csak a utm_source, utm_medium és
-          utm_campaign értékei kerülnek a hozzájárulással küldött eseménybe.
-        </p>
-      </section>
+      <section id="sutik">
+          <h2 className="font-display text-2xl font-semibold">Sütik, hozzájárulás és hirdetési mérés</h2>
+          <p className="mt-4 text-muted-ink">
+            A sütibeállításoknál bármikor elfogadhatja, elutasíthatja vagy módosíthatja a hirdetési mérésre vonatkozó választását. A beállításokat a láblécből is megnyithatja. A telefonos kapcsolatfelvételhez nincs szükség hozzájárulásra.
+          </p>
+          <p className="mt-3 text-muted-ink">
+            Az lfs_consent_v2 nevű, saját beállítási süti kizárólag az elfogadást vagy elutasítást jegyzi meg 180 napig. A működéshez szükséges beállítási adatot nem használjuk látogatói azonosításra.
+          </p>
+          <p className="mt-3 text-muted-ink">
+            Az előnézetben a Google Ads-mérés és a híváskövetés ki van kapcsolva. Éles bekötés esetén a Google Ads konverziómérési címke csak hozzájárulás után töltődik be. A telefonos gomb megnyomása és a tényleges bejövő hívás külön esemény. Hirdetési személyre szabást nem kérünk.
+          </p>
+          <p className="mt-3 text-muted-ink">
+            A mérés bekapcsolása előtt itt adjuk meg a tényleges mérési sütiket és időtartamukat, a címzetteket, a megőrzési időket és az esetleges EGT-n kívüli továbbítás jogalapját és garanciáit.
+          </p>
+        </section>
 
       <section>
         <h2 className="font-display text-2xl font-semibold">Az Ön jogai</h2>
