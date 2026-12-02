@@ -7,9 +7,9 @@ Bemutató oldal (preview) lefolyó-dugulás szolgáltatáshoz. Next.js App Route
 Minden üzleti adat központi helyen van.
 
 - `lib/config/business.ts`
-  - `previewMode`: alapértelmezetten `true`. Amíg igaz, a hívógombok letiltva, a teljes oldal `noindex, nofollow`, és a robots.txt mindent tilt.
+  - `previewMode`: alapértelmezetten `true`. Amíg igaz, a teljes oldal `noindex, nofollow`, és a robots.txt mindent tilt. A hívógombok ettől függetlenül élnek, ha van `fallbackPhoneE164`.
   - `siteUrl`: éles domain (`https://…`). Csak élesben használjuk a canonical-hoz és a sitemap-hez.
-  - `fallbackPhoneE164`: közvetlen telefonszám E.164 formátumban (például `+36301234567`). Üresen hagyva az élesítés leáll.
+  - `fallbackPhoneE164`: közvetlen telefonszám E.164 formátumban. Jelenleg `+36703443664`, a hívógombok ezt hívják, ha nincs Google-válasz szám. A szám csak a `tel:` linkben szerepel, látható szövegben nem. Üresen hagyva a hívógombok letiltva maradnak.
   - `company`: szolgáltatói adatok (cégnév, székhely, cégjegyzékszám, adószám, nyilvántartó hatóság, képviselő, kapcsolattartó, adatvédelmi kapcsolattartó, tárhely-szolgáltató, címzettek, megőrzési idő).
   - `service`: kiszolgált települések, elérhetőségi idő, díjmegjegyzés. Üresen hagyva az oldal nem állít szolgáltatási adatot.
 - `lib/config/cities.ts`: település-konfiguráció. Alapból üres. Csak a `serviceConfirmed: true` bejegyzések kapnak oldalt a `/dugulaselharitas/[city]` útvonalon; minden más slug 404.
@@ -34,7 +34,8 @@ pnpm start      # build utáni indítás
 - `pnpm build`: típus- és fordítási ellenőrzés, az összes útvonal előrenderelése.
 - Kézi ellenőrzés:
   - Főoldal, mobil (375px) és asztali nézet: a sticky hívósáv és a safe area látszik.
-  - Preview alatt a hívógombok letiltva, „Hívás még nem elérhető” felirattal.
+  - Preview alatt a hívógombok `tel:` linkek a `fallbackPhoneE164` számra. Szám nélkül „Hívás még nem elérhető” felirattal letiltva.
+  - Árlista üres állapota: „Az árlista egyeztetés alatt áll.” és a díjjal kapcsolatos útmutató.
   - `/dugulaselharitas/valami`: 404, amíg nincs jóváhagyott település.
   - `/impresszum`, `/adatkezeles`: tervezet-jelzés és a hiányzó adatok listája.
   - Válasz fejléce preview alatt tartalmazza az `X-Robots-Tag: noindex, nofollow` értéket.
@@ -45,6 +46,28 @@ pnpm start      # build utáni indítás
 ## Hibajelentés
 
 Jelentésben adja meg: az oldal útvonalát, a viewport méretét, a böngészőt, a lépéseket és a konzol hibáját. A telefonszám soha ne kerüljön a jelentésbe.
+
+## Árlista
+
+- `lib/config/prices.ts`: típusos árlista (`servicePrices`) és felárak, kivételek, helyi megjegyzések (`priceNotes`). Csak `approved: true` és megadott összeg esetén jelenik meg szám.
+- Jelenleg üres. A WC-, mosogató- és zuhanydugulás sorai jelöltek, összeg és jóváhagyás nélkül.
+
+## Települések
+
+- `lib/config/cities.ts`: a hét tervezett település (Székesfehérvár, Csákvár, Vértesboglár, Tatabánya, Győr, Cegléd, Siófok) `serviceConfirmed: false`. Nincs oldaluk, sitemap-bejegyzésük vagy navigációs linkjük, amíg a szolgáltatási terület nincs megerősítve.
+- Budapest térsége és a nyolcadik település: egyeztetés alatt, nincs bejegyzés.
+
+## Márkajavaslat
+
+- Javasolt név: Dugulás Most, domain: dugulasmost.hu. Nem aktív: a `brandName`, a `siteUrl` és a canonical beállítás nem változott.
+
+## Mérés és költségkeret (nincs aktiválva)
+
+- A megosztott közvetlen szám fallback hívása nem rendelhető egyetlen hirdetéshez sem; általános hívásszámként értelmezhető.
+- Hirdetési hívások méréséhez a jogosult hirdetésekre dedikált továbbító számok kellenek, külön beállítással.
+- Költségkeret: napi összesen 10 000 Ft (célkitűzés).
+- Cél: napi 2–3 valódi hívás (célkitűzés, nem mért adat).
+- Nincs kampány indítva, nincs fizetett eszköz beállítva, a Google Ads-azonosító üres.
 
 ## Élesítés előtti minősítések
 

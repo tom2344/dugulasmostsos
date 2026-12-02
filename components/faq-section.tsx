@@ -35,10 +35,16 @@ export function FaqSection() {
       question: 'Rögzítik a hívást?',
       answer: 'Nem. A telefonhívásokat nem rögzítjük.',
     },
-    {
-      question: 'Mit jelent a „Hívás még nem elérhető” felirat?',
-      answer: 'Ez a bemutató oldal. A telefonos elérhetőség még nincs beállítva, ezért most nem lehet hívni.',
-    },
+    businessConfig.fallbackPhoneE164
+      ? {
+          question: 'Mi történik a hívás gombra kattintva?',
+          answer:
+            'A gomb a telefonos egyeztetési számot hívja. A hívást nem rögzítjük; a települést és a tünetet a beszélgetésben kérdezzük meg.',
+        }
+      : {
+          question: 'Mit jelent a „Hívás még nem elérhető” felirat?',
+          answer: 'A telefonos elérhetőség még nincs beállítva, ezért most nem lehet hívni.',
+        },
   ]
 
   return (

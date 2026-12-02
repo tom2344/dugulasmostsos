@@ -12,9 +12,21 @@ export type CityConfig = {
   faqs: CityFaq[]
 }
 
-// Keep empty until a city's service area is confirmed. Only entries with serviceConfirmed: true
-// get a page, a canonical URL in production, and a sitemap entry.
-export const cityConfigs: CityConfig[] = []
+function draftCity(slug: string, name: string): CityConfig {
+  return { slug, name, serviceConfirmed: false, neighborhoods: [], localIntro: '', faqs: [] }
+}
+
+// Draft entries stay unapproved (serviceConfirmed: false): no page, 404, sitemap entry, or navigation link
+// until the service area is confirmed. The Budapest area and an eighth city are pending and have no entry yet.
+export const cityConfigs: CityConfig[] = [
+  draftCity('szekesfehervar', 'Székesfehérvár'),
+  draftCity('csakvar', 'Csákvár'),
+  draftCity('vertesboglar', 'Vértesboglár'),
+  draftCity('tatabanya', 'Tatabánya'),
+  draftCity('gyor', 'Győr'),
+  draftCity('cegled', 'Cegléd'),
+  draftCity('siofok', 'Siófok'),
+]
 
 export function getApprovedCities(): CityConfig[] {
   return cityConfigs.filter((city) => city.serviceConfirmed)

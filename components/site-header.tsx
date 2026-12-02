@@ -5,6 +5,7 @@ import { businessConfig } from '@/lib/config/business'
 const navigationItems = [
   { href: '/#problemak', label: 'Tünetek' },
   { href: '/#menet', label: 'Szolgáltatás' },
+  { href: '/#arak', label: 'Árak' },
   { href: '/#gyik', label: 'GYIK' },
 ]
 

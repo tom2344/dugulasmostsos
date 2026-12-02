@@ -27,9 +27,10 @@ export function CallButton({ placement, className }: CallButtonProps) {
   const { data: routing } = useSWR<PhoneRouting>(PHONE_ROUTING_KEY, null, {
     fallbackData: NO_PHONE_ROUTING,
   })
+  // A consented Google callback number takes priority; the configured number is the direct fallback.
   const dialNumber = routing?.dialNumber ?? (businessConfig.fallbackPhoneE164 || null)
 
-  if (businessConfig.previewMode || dialNumber === null) {
+  if (dialNumber === null) {
     return (
       <button
         type="button"

@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
   return {
     title: `Lefolyó-dugulás: ${city.name}`,
     description: city.localIntro,
+    keywords: [`WC-dugulás ${city.name}`, `mosogatódugulás ${city.name}`, `eldugult lefolyó ${city.name}`],
     alternates: isIndexable ? { canonical: `/dugulaselharitas/${city.slug}` } : undefined,
     robots: { index: isIndexable, follow: isIndexable },
   }

@@ -1,4 +1,5 @@
 import { CallButton } from '@/components/call-button'
+import { PriceList } from '@/components/price-list'
 import type { CityConfig } from '@/lib/config/cities'
 
 export function CityContent({ city }: { city: CityConfig }) {
@@ -18,6 +19,8 @@ export function CityContent({ city }: { city: CityConfig }) {
           </div>
         </div>
       </section>
+
+      <PriceList />
 
       {city.neighborhoods.length > 0 && (
         <section aria-labelledby="city-neighborhoods" className="border-b border-line">

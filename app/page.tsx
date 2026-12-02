@@ -1,6 +1,7 @@
 import { FaqSection } from '@/components/faq-section'
 import { FinalCta } from '@/components/final-cta'
 import { Hero } from '@/components/hero'
+import { PriceList } from '@/components/price-list'
 import { ProblemsSection } from '@/components/problems-section'
 import { ProcessSection } from '@/components/process-section'
 import { ServiceSection } from '@/components/service-section'
@@ -11,6 +12,7 @@ export default function HomePage() {
       <Hero />
       <ProblemsSection />
       <ServiceSection />
+      <PriceList />
       <ProcessSection />
       <FaqSection />
       <FinalCta />

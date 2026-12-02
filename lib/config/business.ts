@@ -34,7 +34,7 @@ export const businessConfig: BusinessConfig = {
   previewMode: true,
   brandName: 'Lefolyó Segítség',
   siteUrl: '',
-  fallbackPhoneE164: '',
+  fallbackPhoneE164: '+36703443664',
   company: {
     legalName: '',
     seat: '',
