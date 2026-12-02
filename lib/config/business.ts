@@ -33,7 +33,7 @@ export type BusinessConfig = {
 export const businessConfig: BusinessConfig = {
   previewMode: true,
   brandName: 'Dugulás Most',
-  siteUrl: '',
+  siteUrl: 'https://dugulasmost.hu',
   fallbackPhoneE164: '+36703443664',
   company: {
     legalName: 'Dobos János e.v.',
@@ -83,3 +83,4 @@ export function missingCompanyFieldLabels(
 export function getSiteOrigin(): string {
   return businessConfig.siteUrl.replace(/\/$/, '')
 }
+
