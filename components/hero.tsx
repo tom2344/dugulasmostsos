@@ -4,12 +4,11 @@ import { CallButton } from '@/components/call-button'
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="border-b border-line">
-      <div className="mx-auto grid w-full max-w-[1160px] gap-12 px-5 py-14 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-center md:gap-16 md:px-8 md:py-24">
+      <div className="mx-auto grid w-full max-w-[1160px] gap-12 px-5 py-14 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-start md:gap-16 md:px-8 md:py-16">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-ink">Lefolyó-dugulás</p>
           <h1
             id="hero-title"
-            className="mt-5 font-display text-5xl leading-[1.02] font-semibold tracking-tight text-balance md:text-7xl"
+            className="font-display text-5xl leading-[1.02] font-semibold tracking-tight text-balance md:text-7xl"
           >
             Dugulás a WC-ben vagy a lefolyóban?
           </h1>

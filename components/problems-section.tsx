@@ -10,7 +10,7 @@ const symptoms = [
     hint: 'Említse meg, melyik medencében van a probléma, és érintett-e a másik is.',
   },
   {
-    title: 'Zuhany vagy lassú lefolyó',
+    title: 'Lassan folyik le a víz a zuhanyban',
     description: 'A víz egyre lassabban távozik, és kellemetlen szag is érződhet.',
     hint: 'Említse meg, melyik helyiségben van, és használ-e más lefolyót is a háztartás.',
   },
