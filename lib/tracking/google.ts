@@ -1,41 +1,20 @@
 import { mutate } from 'swr'
 import { businessConfig } from '@/lib/config/business'
-import {
-  isCallConversionActive,
-  isDirectConversionActive,
-  isTrackingConfigured,
-  trackingConfig,
-} from '@/lib/config/tracking'
+import { isTrackingConfigured, trackingConfig } from '@/lib/config/tracking'
 import { normalizeE164 } from '@/lib/phone'
 
 export type ConsentState = 'unknown' | 'granted' | 'denied'
-export type PhoneRouting = { dialNumber: string | null }
-
-export const CONSENT_KEY = 'tracking-consent'
+export type PhoneRouting = { dialNumber: string; displayNumber: string }
 export const PHONE_ROUTING_KEY = 'phone-routing'
-export const NO_PHONE_ROUTING: PhoneRouting = { dialNumber: null }
-
 const CONSENT_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 180
-
-const CAMPAIGN_PARAMETER_NAMES = {
-  utm_source: 'campaign_source',
-  utm_medium: 'campaign_medium',
-  utm_campaign: 'campaign_name',
-} as const
-
+const NUMBER_TIMEOUT_MS = 5000
 const deniedConsent = {
   ad_storage: 'denied',
   ad_user_data: 'denied',
   ad_personalization: 'denied',
   analytics_storage: 'denied',
 } as const
-
-const grantedConsent = {
-  ad_storage: 'granted',
-  ad_user_data: 'granted',
-  ad_personalization: 'denied',
-  analytics_storage: 'denied',
-} as const
+const grantedConsent = { ...deniedConsent, ad_storage: 'granted', ad_user_data: 'granted' } as const
 
 declare global {
   interface Window {
@@ -44,122 +23,113 @@ declare global {
   }
 }
 
-let consentGranted = false
 let trackingGeneration = 0
-let googleTagLoad: Promise<void> | null = null
 let grantRequest: Promise<void> | null = null
 
-// gtag.js requires the Arguments object itself, so this must stay a function declaration.
+// The Google queue expects an Arguments object.
 function gtagCommand() {
-  window.dataLayer = window.dataLayer ?? []
+  window.dataLayer ??= []
   window.dataLayer.push(arguments)
 }
 
-function ensureGtagQueue() {
-  window.dataLayer = window.dataLayer ?? []
-  window.gtag = window.gtag ?? gtagCommand
-}
-
 export function readConsentCookie(): ConsentState {
-  const pattern = new RegExp(`(?:^|; )${trackingConfig.consentCookieName}=(granted|denied)`)
+  const pattern = new RegExp('(?:^|; )' + trackingConfig.consentCookieName + '=(granted|denied)(?:;|$)')
   const value = document.cookie.match(pattern)?.[1]
   return value === 'granted' || value === 'denied' ? value : 'unknown'
 }
 
 export function writeConsentCookie(state: 'granted' | 'denied'): void {
   const secure = window.location.protocol === 'https:' ? '; Secure' : ''
-  document.cookie = `${trackingConfig.consentCookieName}=${state}; Path=/; Max-Age=${CONSENT_COOKIE_MAX_AGE_SECONDS}; SameSite=Lax${secure}`
+  document.cookie = trackingConfig.consentCookieName + '=' + state + '; Path=/; Max-Age=' + CONSENT_COOKIE_MAX_AGE_SECONDS + '; SameSite=Lax' + secure
 }
 
 function loadGoogleTag(awId: string): Promise<void> {
-  if (!googleTagLoad) {
-    googleTagLoad = new Promise<void>((resolve, reject) => {
-      const script = document.createElement('script')
-      script.async = true
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(awId)}`
-      script.onload = () => resolve()
-      script.onerror = () => {
-        script.remove()
-        googleTagLoad = null
-        reject(new Error('A Google-címke nem töltött be.'))
-      }
-      document.head.appendChild(script)
-    })
-  }
-  return googleTagLoad
-}
+  const src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(awId)
+  if (Array.from(document.scripts).some((script) => script.src === src)) return Promise.resolve()
 
-function readAllowedCampaignParameters(): Record<string, string> {
-  const search = new URLSearchParams(window.location.search)
-  const parameters: Record<string, string> = {}
-  for (const [utmName, eventName] of Object.entries(CAMPAIGN_PARAMETER_NAMES)) {
-    const value = search.get(utmName)
-    if (value) parameters[eventName] = value.slice(0, 100)
-  }
-  return parameters
-}
-
-function createPhoneConversionCallback(issuedGeneration: number) {
-  return (_formattedNumber: string, mobileNumber: string) => {
-    // The formatted number is Google's display string and is never rendered; only a validated number reaches an href.
-    if (issuedGeneration !== trackingGeneration || !consentGranted) return
-    const dialNumber = normalizeE164(mobileNumber)
-    if (!dialNumber) return
-    void mutate(PHONE_ROUTING_KEY, { dialNumber }, { revalidate: false })
-  }
-}
-
-async function performGrant(awId: string): Promise<void> {
-  const generationAtStart = trackingGeneration
-  try {
-    ensureGtagQueue()
-    window.gtag?.('consent', 'default', { ...deniedConsent, wait_for_update: 500 })
-    await loadGoogleTag(awId)
-    if (generationAtStart !== trackingGeneration) return
-
-    window.gtag?.('js', new Date())
-    window.gtag?.('consent', 'update', grantedConsent)
-    window.gtag?.('config', awId, { send_page_view: false, allow_ad_personalization_signals: false })
-
-    if (isCallConversionActive) {
-      window.gtag?.('config', awId, {
-        phone_conversion_number: businessConfig.fallbackPhoneE164,
-        phone_conversion_callback: createPhoneConversionCallback(generationAtStart),
-      })
+  return new Promise<void>((resolve, reject) => {
+    const script = document.createElement('script')
+    script.async = true
+    script.src = src
+    const fail = () => {
+      window.clearTimeout(timer)
+      script.remove()
+      reject(new Error('A Google-címke nem töltött be.'))
     }
+    const timer = window.setTimeout(fail, NUMBER_TIMEOUT_MS)
+    script.onload = () => {
+      window.clearTimeout(timer)
+      resolve()
+    }
+    script.onerror = fail
+    document.head.appendChild(script)
+  })
+}
 
-    consentGranted = true
-  } catch (error) {
-    grantRequest = null
-    throw error
+function normalizeGoogleNumber(value: unknown): string | null {
+  if (typeof value !== 'string' || !/^\+?[\d\s()./-]+$/.test(value)) return null
+  const digits = value.replace(/\D/g, '')
+  if (value.startsWith('+')) return normalizeE164(value)
+  if (digits.startsWith('00')) return normalizeE164('+' + digits.slice(2))
+  if (/^06\d{8,9}$/.test(digits)) return normalizeE164('+36' + digits.slice(2))
+  return normalizeE164('+' + digits)
+}
+
+function createPhoneConversionCallback(generation: number) {
+  const deadline = Date.now() + NUMBER_TIMEOUT_MS
+  return (formattedNumber: string, mobileNumber: string) => {
+    if (generation !== trackingGeneration || Date.now() > deadline || readConsentCookie() !== 'granted') return
+    const dialNumber = normalizeGoogleNumber(mobileNumber)
+    const displayNumber = typeof formattedNumber === 'string' ? formattedNumber.trim() : ''
+    const routing = dialNumber && normalizeGoogleNumber(displayNumber) === dialNumber
+      ? { dialNumber, displayNumber }
+      : null
+    void mutate(PHONE_ROUTING_KEY, routing, { revalidate: false })
   }
+}
+
+async function performGrant(): Promise<void> {
+  const generation = trackingGeneration
+  const { googleAdsId, callConversion } = trackingConfig
+  window.dataLayer ??= []
+  window.gtag ??= gtagCommand
+  window.gtag('consent', 'default', deniedConsent)
+
+  if (callConversion.delivery === 'google-tag') await loadGoogleTag(googleAdsId)
+  if (generation !== trackingGeneration || readConsentCookie() !== 'granted') return
+
+  window.gtag('consent', 'update', grantedConsent)
+  const destination = googleAdsId + '/' + callConversion.label
+  const options = {
+    phone_conversion_number: businessConfig.fallbackPhoneE164,
+    phone_conversion_callback: createPhoneConversionCallback(generation),
+    phone_conversion_options: { timeout: NUMBER_TIMEOUT_MS, cache: false },
+  }
+
+  if (callConversion.delivery === 'gtm') {
+    window.dataLayer.push({ event: 'dugulasmost_website_call_config', destination, options })
+    return
+  }
+
+  window.gtag('js', new Date())
+  window.gtag('config', googleAdsId, { send_page_view: false, allow_ad_personalization_signals: false })
+  window.gtag('config', destination, options)
 }
 
 export function grantTracking(): Promise<void> {
-  if (!isTrackingConfigured || consentGranted) return Promise.resolve()
-  grantRequest ??= performGrant(trackingConfig.googleAdsId)
+  if (!isTrackingConfigured ||
+      !['https://dugulasmost.hu', 'https://www.dugulasmost.hu'].includes(window.location.origin) ||
+      readConsentCookie() !== 'granted') return Promise.resolve()
+
+  grantRequest ??= performGrant().catch(() => {
+    withdrawTracking()
+  })
   return grantRequest
 }
 
 export function withdrawTracking(): void {
   trackingGeneration += 1
-  consentGranted = false
   grantRequest = null
+  void mutate(PHONE_ROUTING_KEY, null, { revalidate: false })
   window.gtag?.('consent', 'update', deniedConsent)
-  void mutate(PHONE_ROUTING_KEY, NO_PHONE_ROUTING, { revalidate: false })
-}
-
-export function trackPhoneClick({ placement, pagePath }: { placement: string; pagePath: string }): void {
-  // A tap on the call link is only a consented interaction event. It is never reported as a completed call.
-  if (!consentGranted) return
-  window.gtag?.('event', 'phone_click', {
-    placement,
-    page_path: pagePath,
-    ...readAllowedCampaignParameters(),
-  })
-  if (isDirectConversionActive) {
-    window.gtag?.('event', 'conversion', {
-      send_to: `${trackingConfig.googleAdsId}/${trackingConfig.directConversionLabel}`,
-    })
-  }
 }
