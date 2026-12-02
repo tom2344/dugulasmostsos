@@ -15,17 +15,13 @@ export default function AdatkezelesPage() {
       <section>
         <h2 className="font-display text-2xl font-semibold">Szolgáltató és adatkezelői szerep</h2>
           <p className="mt-3 text-muted-ink">
-            A szolgáltató adatai az alábbiak. A weboldal üzemeltetéséhez, a hirdetési mérésekhez és a híváskövetéshez kapcsolódó adatkezelői és adatfeldolgozói szerepeket az élesítés előtt véglegesítjük.
+            Az alábbiakban szereplő egyéni vállalkozó a tervezett szolgáltató. Az adatkezelő kilétét és az egyes adatkezelési szerepeket a tényleges működés alapján véglegesítjük.
           </p>
         <LegalDetailList
           items={[
             { label: 'Neve', value: detailOr(company.legalName, labels.legalName) },
             { label: 'Székhely', value: detailOr(company.seat, labels.seat) },
-            { label: 'Kapcsolattartó e-mail', value: detailOr(company.contactEmail, labels.contactEmail) },
-            {
-              label: 'Adatvédelmi kapcsolattartó',
-              value: detailOr(company.dataProtectionContact, labels.dataProtectionContact),
-            },
+            { label: 'Tervezett adatvédelmi kapcsolattartás (üzleti e-mail)', value: detailOr(company.contactEmail, labels.contactEmail) },
           ]}
         />
       </section>
@@ -101,3 +97,4 @@ export default function AdatkezelesPage() {
     </LegalDraft>
   )
 }
+
