@@ -20,7 +20,7 @@ type CallButtonProps = {
 const CALL_LABEL = 'Hívás most'
 const UNAVAILABLE_LABEL = 'Hívás még nem elérhető'
 const baseClassName =
-  'inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 text-base font-semibold transition-colors'
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-2 px-6 text-base font-bold transition-colors'
 
 export function CallButton({ placement, className }: CallButtonProps) {
   const pathname = usePathname()
@@ -34,7 +34,7 @@ export function CallButton({ placement, className }: CallButtonProps) {
       <button
         type="button"
         disabled
-        className={cn(baseClassName, 'cursor-not-allowed bg-line text-muted-ink', className)}
+        className={cn(baseClassName, 'cursor-not-allowed border-dashed border-ink/60 bg-ivory text-ink', className)}
       >
         <PhoneOff aria-hidden="true" className="size-5" />
         {UNAVAILABLE_LABEL}
@@ -46,7 +46,7 @@ export function CallButton({ placement, className }: CallButtonProps) {
     <a
       href={`tel:${dialNumber}`}
       onClick={() => trackPhoneClick({ placement, pagePath: pathname })}
-      className={cn(baseClassName, 'bg-lime text-ink hover:bg-lime-hover', className)}
+      className={cn(baseClassName, 'border-gold bg-gold text-ink hover:border-gold-hover hover:bg-gold-hover', className)}
     >
       <Phone aria-hidden="true" className="size-5" />
       {CALL_LABEL}

@@ -1,4 +1,4 @@
-import { businessConfig, companyFieldLabels, missingCompanyFieldLabels } from '@/lib/config/business'
+import { businessConfig, companyFieldLabels, missingCompanyFieldLabels, type CompanyDetails } from '@/lib/config/business'
 
 export type LegalDetailItem = {
   label: string
@@ -22,13 +22,21 @@ export function LegalDetailList({ items }: { items: LegalDetailItem[] }) {
   )
 }
 
-export function LegalDraft({ title, children }: { title: string; children: React.ReactNode }) {
-  const missingLabels = missingCompanyFieldLabels(businessConfig.company)
+export function LegalDraft({
+  title,
+  children,
+  fields,
+}: {
+  title: string
+  children: React.ReactNode
+  fields?: (keyof CompanyDetails)[]
+}) {
+  const missingLabels = missingCompanyFieldLabels(businessConfig.company, fields)
 
   return (
     <article className="mx-auto w-full max-w-[760px] px-5 py-14 md:px-8 md:py-20">
       <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-ink">Jogi tervezet</p>
-      <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">{title}</h1>
+      <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight md:text-5xl">{title}</h1>
       <div role="note" className="mt-8 border-l-4 border-ink bg-line/40 p-5 text-sm leading-relaxed">
         <p className="font-semibold">Ez tervezet, nem végleges jogi szöveg.</p>
         {missingLabels.length > 0 ? (

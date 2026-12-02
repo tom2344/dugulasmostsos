@@ -9,6 +9,7 @@ export type CompanyDetails = {
   dataProtectionContact: string
   hostingProvider: string
   hostingAddress: string
+  hostingContact: string
   dataRecipients: string
   retentionPeriod: string
 }
@@ -45,6 +46,7 @@ export const businessConfig: BusinessConfig = {
     dataProtectionContact: '',
     hostingProvider: '',
     hostingAddress: '',
+    hostingContact: '',
     dataRecipients: '',
     retentionPeriod: '',
   },
@@ -66,14 +68,16 @@ export const companyFieldLabels: Record<keyof CompanyDetails, string> = {
   dataProtectionContact: 'adatvédelmi kapcsolattartó',
   hostingProvider: 'tárhely-szolgáltató neve',
   hostingAddress: 'tárhely-szolgáltató címe',
+  hostingContact: 'tárhely-szolgáltató elérhetősége',
   dataRecipients: 'adatok címzettjei',
   retentionPeriod: 'adatok megőrzési ideje',
 }
 
-export function missingCompanyFieldLabels(company: CompanyDetails): string[] {
-  return (Object.keys(companyFieldLabels) as (keyof CompanyDetails)[])
-    .filter((key) => company[key].trim() === '')
-    .map((key) => companyFieldLabels[key])
+export function missingCompanyFieldLabels(
+  company: CompanyDetails,
+  fields: (keyof CompanyDetails)[] = Object.keys(companyFieldLabels) as (keyof CompanyDetails)[],
+): string[] {
+  return fields.filter((key) => company[key].trim() === '').map((key) => companyFieldLabels[key])
 }
 
 export function getSiteOrigin(): string {

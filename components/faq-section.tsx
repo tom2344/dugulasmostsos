@@ -27,6 +27,11 @@ export function FaqSection() {
         'Megkérdezzük a települést, a helyiséget és a tünetet, majd egyeztetjük a várható díjat és a lehetséges időpontot.',
     },
     {
+      question: 'Mit jelent, ha több lefolyó egyszerre dugul el?',
+      answer:
+        'Ha több lefolyó egyszerre lassul vagy dugul el, a probléma lehet a közös csőszakaszban is. Ezt telefonon nem tudjuk megállapítani; a helyszínen lehet ellenőrizni.',
+    },
+    {
       question: 'Rögzítik a hívást?',
       answer: 'Nem. A telefonhívásokat nem rögzítjük.',
     },
@@ -37,15 +42,15 @@ export function FaqSection() {
   ]
 
   return (
-    <section id="gyik" aria-labelledby="faq-title" className="scroll-mt-20 border-b border-line">
+    <section id="gyik" aria-labelledby="faq-title" className="scroll-mt-20 border-b border-line bg-canvas">
       <div className="mx-auto w-full max-w-[1160px] px-5 py-16 md:px-8 md:py-24">
-        <h2 id="faq-title" className="font-display text-4xl font-semibold tracking-tight md:text-5xl">
+        <h2 id="faq-title" className="font-display text-4xl font-extrabold tracking-tight md:text-5xl">
           Gyakori kérdések
         </h2>
         <div className="mt-10 divide-y divide-line border-y border-line">
           {faqs.map((faq) => (
             <details key={faq.question} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-bold [&::-webkit-details-marker]:hidden">
                 {faq.question}
                 <ChevronDown aria-hidden="true" className="size-5 shrink-0 transition-transform group-open:rotate-180" />
               </summary>

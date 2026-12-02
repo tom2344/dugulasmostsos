@@ -9,9 +9,12 @@
   --color-ink: #12182b;
   --color-muted-ink: #545a6b;
   --color-line: #d8d0bf;
-  --color-lime: #c4f23a;
-  --color-lime-hover: #b2e02a;
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --color-petrol: #073d40;
+  --color-ivory: #f7f3e8;
+  --color-mint: #bdddd2;
+  --color-gold: #f5c45a;
+  --color-gold-hover: #e9b43f;
+  --font-display: ui-sans-serif, system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
 }
 
 @theme inline {
