@@ -1,28 +1,20 @@
 import { isValidE164 } from '@/lib/phone'
 import { businessConfig } from './business'
 
-export const trackingConfig = {
+export const trackingConfig: {
+  consentCookieName: string
+  googleAdsId: string
+  callConversion: { enabled: boolean; label: string; delivery: 'google-tag' | 'gtm' }
+} = {
   consentCookieName: 'lfs_consent_v2',
-  // "AW-" plus digits. Empty keeps every Google script and consent control hidden.
   googleAdsId: '',
-  // Optional direct conversion label; used only with googleAdsId and granted consent.
-  directConversionLabel: '',
-  // Separate Google call setup. Stays inactive in preview regardless of this flag.
-  callConversion: { enabled: false },
+  callConversion: { enabled: false, label: '', delivery: 'google-tag' },
 }
 
-const GOOGLE_ADS_ID_PATTERN = /^AW-\d+$/
-const CONVERSION_LABEL_PATTERN = /^[A-Za-z0-9_-]+$/
-
-export const isTrackingConfigured = !businessConfig.previewMode && GOOGLE_ADS_ID_PATTERN.test(trackingConfig.googleAdsId)
-
-export const isDirectConversionActive =
-  isTrackingConfigured &&
+export const isTrackingConfigured =
   !businessConfig.previewMode &&
-  CONVERSION_LABEL_PATTERN.test(trackingConfig.directConversionLabel)
-
-export const isCallConversionActive =
-  isTrackingConfigured &&
-  !businessConfig.previewMode &&
+  businessConfig.siteUrl === 'https://dugulasmost.hu' &&
   trackingConfig.callConversion.enabled &&
+  /^AW-\d+$/.test(trackingConfig.googleAdsId) &&
+  /^[A-Za-z0-9_-]+$/.test(trackingConfig.callConversion.label) &&
   isValidE164(businessConfig.fallbackPhoneE164)
