@@ -32,7 +32,7 @@ export type BusinessConfig = {
 // Keep previewMode true until the phone number, legal details, and confirmed service data are in place.
 export const businessConfig: BusinessConfig = {
   previewMode: true,
-  brandName: 'Lefolyó Segítség',
+  brandName: 'Dugulás Most',
   siteUrl: '',
   fallbackPhoneE164: '+36703443664',
   company: {
