@@ -27,15 +27,18 @@ export default function ImpresszumPage() {
   const { company } = businessConfig
 
   return (
-    <LegalDraft title="Impresszum" fields={impresszumFields}>
+    <LegalDraft title="Impresszum" fields={impresszumFields} showMissingSummary={false}>
       <section>
         <h2 className="font-display text-2xl font-bold">Szolgáltató</h2>
         <LegalDetailList
           items={[
             { label: 'Szolgáltató neve', value: detailOr(company.legalName, labels.legalName) },
-            { label: 'Székhely vagy telephely', value: detailOr(company.seat, labels.seat) },
+            {
+              label: 'Székhely vagy telephely, ezek hiányában lakcím',
+              value: detailOr(company.seat, labels.seat),
+            },
             { label: 'Kapcsolattartó e-mail', value: detailOr(company.contactEmail, labels.contactEmail) },
-            { label: 'Adószám (ha van)', value: detailOr(company.taxNumber, labels.taxNumber) },
+            { label: 'Adószám (áfaalany esetén)', value: detailOr(company.taxNumber, labels.taxNumber) },
           ]}
         />
       </section>
@@ -63,14 +66,9 @@ export default function ImpresszumPage() {
         />
       </section>
       <section>
-        <h2 className="font-display text-2xl font-bold">Engedély és telefonos elérhetőség</h2>
+        <h2 className="font-display text-2xl font-bold">Hatóság, engedély és szakmai szabályok</h2>
         <p className="mt-4 text-muted-ink">
-          Engedélyköteles tevékenység vagy szabályozott szakma esetén az engedély adatait ide kell írni. Ha nem
-          alkalmazandó, ez a rész törölhető.
-        </p>
-        <p className="mt-4 text-muted-ink">
-          A telefonszámot ezen az oldalon nem tesszük közzé. Ha a 45/2014. Korm. rendelet 11. §-a alkalmazandó, a
-          dedikált üzleti telefonos elérhetőséget a szerződéskötést megelőző tájékoztatás keretében adjuk meg.
+Engedélyköteles tevékenység esetén közzé kell tenni az engedélyező hatóság nevét és elérhetőségét, valamint az engedély számát. Szabályozott szakma esetén az alkalmazandó adatok közé tartozik a szakmai érdekképviseleti szerv neve, a természetes személy szolgáltató képesítése és a tagállam, ahol megszerezte, valamint a letelepedés szerinti szakmai szabályokra és az elérésük módjára való hivatkozás.
         </p>
       </section>
     </LegalDraft>
