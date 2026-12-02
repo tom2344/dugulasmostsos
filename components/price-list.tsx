@@ -12,8 +12,10 @@ export function PriceList() {
           Duguláselhárítás árak
         </h2>
         <p className="mt-5 max-w-2xl leading-relaxed text-muted-ink">
-          A feltüntetett összegek indulóárak. A végösszegről, a kiszállási díjról és az esetleges felárakról telefonon
-          egyeztethet.
+          A feltüntetett összegek indulóárak. A végösszeg a dugulás típusától és összetettségétől függ. A munka megkezdése előtt egyeztetjük.
+        </p>
+        <p className="mt-2 max-w-2xl leading-relaxed text-muted-ink">
+          A kiszállási díj településtől függ, pontos összegéről telefonon adunk tájékoztatást.
         </p>
 
         <div className="mt-10 overflow-x-auto border-y border-line">

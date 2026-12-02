@@ -2,13 +2,12 @@ import { ChevronDown } from 'lucide-react'
 import { businessConfig } from '@/lib/config/business'
 
 export function FaqSection() {
-  const { serviceAreas, hoursText, priceNote } = businessConfig.service
+  const { serviceAreas, hoursText } = businessConfig.service
 
   const faqs = [
     {
       question: 'Mennyibe kerül a kiszállás?',
-      answer:
-        priceNote || 'A kiszállási díjat a telefonos egyeztetésen mondjuk meg. Ezen az oldalon még nincs közzétett díjlista.',
+      answer: 'A kiszállási díj településtől függ, pontos összegéről telefonon adunk tájékoztatást.',
     },
     {
       question: 'Melyik településen dolgoznak?',
@@ -31,15 +30,11 @@ export function FaqSection() {
       answer:
         'Ha több lefolyó egyszerre lassul vagy dugul el, a probléma lehet a közös csőszakaszban is. Ezt telefonon nem tudjuk megállapítani; a helyszínen lehet ellenőrizni.',
     },
-    {
-      question: 'Rögzítik a hívást?',
-      answer: 'Nem. A telefonhívásokat nem rögzítjük.',
-    },
     businessConfig.fallbackPhoneE164
       ? {
           question: 'Mi történik a hívás gombra kattintva?',
           answer:
-            'A gomb a telefonos egyeztetési számot hívja. A hívást nem rögzítjük; a települést és a tünetet a beszélgetésben kérdezzük meg.',
+            'A gomb a telefonos egyeztetési számot hívja. A települést és a tünetet a beszélgetésben kérdezzük meg.',
         }
       : {
           question: 'Mit jelent a „Hívás még nem elérhető” felirat?',

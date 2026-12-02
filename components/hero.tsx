@@ -1,4 +1,6 @@
 import Image from 'next/image'
+import { Clock, ShieldCheck } from 'lucide-react'
+import { businessConfig } from '@/lib/config/business'
 import { CallButton } from '@/components/call-button'
 
 export function Hero() {
@@ -10,13 +12,25 @@ export function Hero() {
             id="hero-title"
             className="text-4xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl"
           >
-            Duguláselhárítás WC-hez és lefolyókhoz
+            Gyors és precíz duguláselhárítás
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ivory/85 md:text-xl">
-            Mondja el, hol áll a víz, és melyik településen van a probléma. Ezek alapján lehet egyeztetni a kiszállásról
-            és a várható költségről.
+            Eldugult a WC vagy a lefolyó? Mondja el telefonon, hol a gond. Az érkezés várható idejét a helyszín és az elérhetőség alapján egyeztetjük.
           </p>
-          <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <ul className="mt-5 space-y-2 text-sm font-semibold text-mint sm:text-base">
+            <li className="flex items-center gap-2">
+              <Clock aria-hidden="true" className="size-5 shrink-0" />
+              Akár 2 órán belüli kiszállás
+            </li>
+            {/* Keep this claim preview-only until guarantee and invoicing are confirmed. */}
+            {businessConfig.previewMode && (
+              <li className="flex items-center gap-2">
+                <ShieldCheck aria-hidden="true" className="size-5 shrink-0" />
+                Garanciával és számlaképesen dolgozunk
+              </li>
+            )}
+          </ul>
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
             <CallButton placement="hero" className="sm:min-w-56" />
             <a href="#problemak" className="text-base font-medium text-ivory underline underline-offset-4">
               Felismeri a tünetet?

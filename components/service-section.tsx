@@ -17,7 +17,7 @@ export function ServiceSection() {
             Mit kell tudnia, mielőtt hív?
           </h2>
           <p className="mt-5 max-w-md leading-relaxed text-muted-ink">
-            {priceNote || 'Az árat a munka előtt, egyeztetés után közöljük. Ezen az oldalon nincs közzétett díjlista.'}
+            {priceNote || 'A végösszeg a dugulás típusától és összetettségétől függ. A munka megkezdése előtt egyeztetjük.'}
           </p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-ink">
             {serviceAreas.length > 0

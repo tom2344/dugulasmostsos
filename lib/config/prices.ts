@@ -43,7 +43,7 @@ export function getVisiblePriceNotes(): PriceNote[] {
 }
 
 function formatHuf(value: number): string {
-  return `${new Intl.NumberFormat('hu-HU').format(value)} Ft`
+  return `${new Intl.NumberFormat('hu-HU', { useGrouping: 'always' }).format(value)} Ft`
 }
 
 export function formatPriceAmount(amount: PriceAmount): string {
