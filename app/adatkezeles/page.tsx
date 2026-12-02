@@ -13,7 +13,10 @@ export default function AdatkezelesPage() {
   return (
     <LegalDraft title="Adatkezelési tájékoztató">
       <section>
-        <h2 className="font-display text-2xl font-semibold">Adatkezelő</h2>
+        <h2 className="font-display text-2xl font-semibold">Szolgáltató és adatkezelői szerep</h2>
+          <p className="mt-3 text-muted-ink">
+            A szolgáltató adatai az alábbiak. A weboldal üzemeltetéséhez, a hirdetési mérésekhez és a híváskövetéshez kapcsolódó adatkezelői és adatfeldolgozói szerepeket az élesítés előtt véglegesítjük.
+          </p>
         <LegalDetailList
           items={[
             { label: 'Neve', value: detailOr(company.legalName, labels.legalName) },

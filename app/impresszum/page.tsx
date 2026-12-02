@@ -33,6 +33,7 @@ export default function ImpresszumPage() {
         <LegalDetailList
           items={[
             { label: 'Szolgáltató neve', value: detailOr(company.legalName, labels.legalName) },
+            { label: 'Vállalkozási forma', value: 'Egyéni vállalkozó' },
             {
               label: 'Székhely vagy telephely, ezek hiányában lakcím',
               value: detailOr(company.seat, labels.seat),
@@ -47,7 +48,7 @@ export default function ImpresszumPage() {
         <LegalDetailList
           items={[
             { label: 'Nyilvántartó hatóság', value: detailOr(company.registryAuthority, labels.registryAuthority) },
-            { label: 'Nyilvántartási szám', value: detailOr(company.registryNumber, labels.registryNumber) },
+            { label: 'Egyéni vállalkozói nyilvántartási szám', value: detailOr(company.registryNumber, labels.registryNumber) },
           ]}
         />
       </section>

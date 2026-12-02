@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { Droplets, ShowerHead, Toilet, type LucideIcon } from 'lucide-react'
 
 const symptoms: { title: string; description: string; Icon: LucideIcon }[] = [
@@ -40,6 +41,36 @@ export function ProblemsSection() {
             </li>
           ))}
         </ul>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <figure className="overflow-hidden rounded-md bg-canvas">
+            <Image
+              src="/images/wc-dugulaselharitas.webp"
+              alt="Szakember tisztítóspirált vezet a WC-csészébe, mellette dobos duguláselhárító gép."
+              width={1120}
+              height={840}
+              sizes="(min-width: 1200px) 550px, (min-width: 768px) 50vw, 100vw"
+              className="h-auto w-full"
+            />
+            <figcaption className="px-5 py-4 text-sm text-muted-ink">
+              <strong className="block text-base text-ink">WC-duguláselhárítás</strong>
+              AI-val készült illusztráció.
+            </figcaption>
+          </figure>
+          <figure className="overflow-hidden rounded-md bg-canvas">
+            <Image
+              src="/images/spiralos-dugulaselharitas.webp"
+              alt="Gépi duguláselhárító berendezés és a WC lefolyójába vezetett fém tisztítóspirál."
+              width={1120}
+              height={840}
+              sizes="(min-width: 1200px) 550px, (min-width: 768px) 50vw, 100vw"
+              className="h-auto w-full"
+            />
+            <figcaption className="px-5 py-4 text-sm text-muted-ink">
+              <strong className="block text-base text-ink">Spirálos gépi duguláselhárítás</strong>
+              AI-val készült illusztráció.
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   )
