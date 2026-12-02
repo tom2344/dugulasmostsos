@@ -28,7 +28,7 @@ export function Hero() {
         </div>
         <figure className="relative aspect-[4/3] overflow-hidden rounded-md md:aspect-auto md:h-[min(56vh,440px)]">
           <Image
-            src="/images/chrome-drain.png"
+            src="/images/chrome-drain.webp"
             alt="Kerek króm lefolyórács csiszolt rozsdamentes acélból, rajta apró vízcseppekkel, meleg, semleges fényben."
             fill
             priority

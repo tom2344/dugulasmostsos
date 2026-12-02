@@ -22,7 +22,7 @@ export function ServiceSection() {
           <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-ink">
             {serviceAreas.length > 0
               ? `Kiszolgált települések: ${serviceAreas.join(', ')}.`
-              : 'A kiszolgált települések véglegesítés alatt állnak. Hívásnál a települést is megadja.'}
+              : 'A kiszolgált települések véglegesítés alatt állnak. Híváskor mondja meg, melyik településen van a dugulás.'}
           </p>
         </div>
         <div>

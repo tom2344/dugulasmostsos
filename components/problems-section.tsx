@@ -12,7 +12,7 @@ const symptoms: { title: string; description: string; Icon: LucideIcon }[] = [
     Icon: Droplets,
   },
   {
-    title: 'Lassan ürül a zuhany',
+    title: 'Lassan folyik le a víz a zuhanyban',
     description: 'A víz egyre lassabban távozik, és kellemetlen szag is érződhet.',
     Icon: ShowerHead,
   },
