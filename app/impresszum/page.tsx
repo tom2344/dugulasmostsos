@@ -7,6 +7,7 @@ import {
 } from '@/lib/config/business'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/impresszum" },
   title: 'Impresszum',
   description: 'A szolgáltató adatai. Tervezet, a közzététel előtt pótlandó.',
 }
@@ -55,10 +56,6 @@ export default function ImpresszumPage() {
       </section>
       <section>
         <h2 className="font-display text-2xl font-bold">Tárhely-szolgáltató</h2>
-        <p className="mt-4 text-muted-ink">
-          Az adatokat az Ektv. 4. §-ának h) pontja szerinti kivétel alkalmazhatóságától függően kell megadni. Jogi
-          ellenőrzés szükséges.
-        </p>
         <LegalDetailList
           items={[
             { label: 'Neve', value: detailOr(company.hostingProvider, labels.hostingProvider) },

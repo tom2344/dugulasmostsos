@@ -25,7 +25,7 @@ export const cityConfigs: CityConfig[] = [
   draftCity('tatabanya', 'Tatabánya'),
   draftCity('gyor', 'Győr'),
   draftCity('cegled', 'Cegléd'),
-  draftCity('siofok', 'Siófok'),
+  draftCity('papa', 'Pápa'),
 ]
 
 export function getApprovedCities(): CityConfig[] {

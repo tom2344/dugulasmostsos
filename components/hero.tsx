@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import { Clock, ReceiptText } from 'lucide-react'
-import { businessConfig } from '@/lib/config/business'
 import { CallButton } from '@/components/call-button'
 
 export function Hero() {
@@ -22,12 +21,10 @@ export function Hero() {
               <Clock aria-hidden="true" className="size-5 shrink-0" />
               Akár 2 órán belüli kiszállás
             </li>
-            {businessConfig.previewMode && (
-              <li className="flex items-center gap-2">
-                <ReceiptText aria-hidden="true" className="size-5 shrink-0" />
-                Számlaképes szolgáltatás
-              </li>
-            )}
+            <li className="flex items-center gap-2">
+              <ReceiptText aria-hidden="true" className="size-5 shrink-0" />
+              Számlaképes szolgáltatás
+            </li>
           </ul>
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
             <CallButton placement="hero" className="sm:min-w-56" />

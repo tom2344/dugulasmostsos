@@ -3,6 +3,7 @@ import { LegalDetailList, LegalDraft, detailOr } from '@/components/legal-draft'
 import { businessConfig, companyFieldLabels as labels } from '@/lib/config/business'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/adatkezeles" },
   title: 'Adatkezelés',
   description: 'Tájékoztató a személyes adatok kezeléséről. Tervezet, a közzététel előtt pótlandó.',
 }
@@ -21,7 +22,7 @@ export default function AdatkezelesPage() {
           items={[
             { label: 'Neve', value: detailOr(company.legalName, labels.legalName) },
             { label: 'Székhely', value: detailOr(company.seat, labels.seat) },
-            { label: 'Tervezett adatvédelmi kapcsolattartás (üzleti e-mail)', value: detailOr(company.contactEmail, labels.contactEmail) },
+            { label: 'Üzleti e-mail (az adatvédelmi kapcsolattartásra kijelölt cím megerősítés alatt)', value: detailOr(company.contactEmail, labels.contactEmail) },
           ]}
         />
       </section>
@@ -30,7 +31,7 @@ export default function AdatkezelesPage() {
         <h2 className="font-display text-2xl font-semibold">Kezelt adatok</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-ink">
           <li>Telefonhíváskor: a hívó telefonszáma és az Ön által megadott település, helyiség és tünet.</li>
-          <li>Webhely-látogatáskor: a tárhely-szolgáltató technikai naplói.</li>
+          <li>Webhely-látogatáskor a tárhelyszolgáltató (Vercel Inc.) technikai naplókat kezelhet. A naplók pontos adattartalma és megőrzési ideje egyeztetés alatt van.</li>
           <li>Hozzájárulás esetén: a hirdetési és mérési követés adatai (lásd lent).</li>
         </ul>
       </section>
@@ -59,7 +60,7 @@ export default function AdatkezelesPage() {
 
       <section>
         <h2 className="font-display text-2xl font-semibold">Hívásrögzítés</h2>
-        <p className="mt-4 text-muted-ink">A telefonhívásokat nem rögzítjük.</p>
+        <p className="mt-4 text-muted-ink">Hangfelvétel és leirat nem készül. A telefonkészülék híváslistájára és a számlázási adatokra külön megőrzési szabályok vonatkozhatnak.</p>
       </section>
 
       <section id="sutik">
@@ -71,7 +72,7 @@ export default function AdatkezelesPage() {
             Az lfs_consent_v2 nevű, saját beállítási süti kizárólag az elfogadást vagy elutasítást jegyzi meg 180 napig. A működéshez szükséges beállítási adatot nem használjuk látogatói azonosításra.
           </p>
           <p className="mt-3 text-muted-ink">
-            Az előnézetben a Google Ads-mérés és a híváskövetés ki van kapcsolva. Éles bekötés esetén a Google Ads konverziómérési címke csak hozzájárulás után töltődik be. A telefonos gomb megnyomása és a tényleges bejövő hívás külön esemény. Hirdetési személyre szabást nem kérünk.
+            A Google Ads-mérés és a híváskövetés jelenleg ki van kapcsolva. Éles bekötés esetén a Google Ads konverziómérési címke csak hozzájárulás után töltődik be. A telefonos gomb megnyomása és a tényleges bejövő hívás külön esemény. Hirdetési személyre szabást nem kérünk.
           </p>
           <p className="mt-3 text-muted-ink">
             A mérés bekapcsolása előtt itt adjuk meg a tényleges mérési sütiket és időtartamukat, a címzetteket, a megőrzési időket és az esetleges EGT-n kívüli továbbítás jogalapját és garanciáit.

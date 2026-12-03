@@ -1,4 +1,4 @@
-# Lefolyó Segítség
+# Dugulás Most
 
 Bemutató oldal (preview) lefolyó-dugulás szolgáltatáshoz. Next.js App Router, TypeScript, Tailwind CSS v4, lucide-react. Adatbázis és bejelentkezés nincs.
 
@@ -9,14 +9,14 @@ Minden üzleti adat központi helyen van.
 - `lib/config/business.ts`
   - `previewMode`: alapértelmezetten `true`. Amíg igaz, a teljes oldal `noindex, nofollow`, és a robots.txt mindent tilt. A hívógombok ettől függetlenül élnek, ha van `fallbackPhoneE164`.
   - `siteUrl`: éles domain (`https://…`). Csak élesben használjuk a canonical-hoz és a sitemap-hez.
-  - `fallbackPhoneE164`: közvetlen telefonszám E.164 formátumban. Jelenleg `+36703443664`, a hívógombok ezt hívják, ha nincs Google-válasz szám. A szám csak a `tel:` linkben szerepel, látható szövegben nem. Üresen hagyva a hívógombok letiltva maradnak.
+  - `fallbackPhoneE164`: közvetlen telefonszám E.164 formátumban. Jelenleg `+36703443664`, a hívógombok ezt hívják, ha nincs Google-válasz szám. A szám a gombokon és a `tel:` linkekben egyezik. Üresen hagyva a hívógombok letiltva maradnak.
   - `company`: szolgáltatói adatok (cégnév, székhely, cégjegyzékszám, adószám, nyilvántartó hatóság, képviselő, kapcsolattartó, adatvédelmi kapcsolattartó, tárhely-szolgáltató, címzettek, megőrzési idő).
   - `service`: kiszolgált települések, elérhetőségi idő, díjmegjegyzés. Üresen hagyva az oldal nem állít szolgáltatási adatot.
 - `lib/config/cities.ts`: település-konfiguráció. Alapból üres. Csak a `serviceConfirmed: true` bejegyzések kapnak oldalt a `/dugulaselharitas/[city]` útvonalon; minden más slug 404.
 - `lib/config/tracking.ts`
-  - `googleAdsId`: `AW-…` azonosító. Üresen hagyva nincs követési szkript és nincs hozzájárulási panel.
-  - `directConversionLabel`: opcionális konverziós címke. Csak azonosítóval, hozzájárulással és nem preview módban aktív.
-  - `callConversion.enabled`: külön Google-hívásbeállítás. Preview módban mindig inaktív.
+  - `googleAdsId`: az AW-azonosító. Alapból üres.
+  - `callConversion.label`: a Google Ads webhelyről indított hívások konverziós műveletének címkéje.
+  - `callConversion.enabled`: alapból false. A címke csak jóváhagyott élesítés után, az engedélyezett domainen és hirdetési hozzájárulással működhet. A hívógomb kattintása nem küld konverziót.
 
 ## Indítás
 
@@ -39,9 +39,7 @@ pnpm start      # build utáni indítás
   - `/dugulaselharitas/valami`: 404, amíg nincs jóváhagyott település.
   - `/impresszum`, `/adatkezeles`: tervezet-jelzés és a hiányzó adatok listája.
   - Válasz fejléce preview alatt tartalmazza az `X-Robots-Tag: noindex, nofollow` értéket.
-- Követés (csak `googleAdsId` megadása után):
-  - Elutasítás után nem tölt be `googletagmanager.com` szkript, és nincs `phone_click` esemény.
-  - Elfogadás után a `phone_click` csak `placement` és `page_path` mezőket küld, telefonszámot nem.
+- Ellenőrizze a beleegyezés, az elutasítás és a visszavonás útját. Kikapcsolt mérésnél egyik esetben sem töltődik be Google Ads-címke.
 
 ## Hibajelentés
 
@@ -50,16 +48,16 @@ Jelentésben adja meg: az oldal útvonalát, a viewport méretét, a böngésző
 ## Árlista
 
 - `lib/config/prices.ts`: típusos árlista (`servicePrices`) és felárak, kivételek, helyi megjegyzések (`priceNotes`). Csak `approved: true` és megadott összeg esetén jelenik meg szám.
-- Jelenleg üres. A WC-, mosogató- és zuhanydugulás sorai jelöltek, összeg és jóváhagyás nélkül.
+- A látogatóknak szóló árlista jóváhagyott induló árakat jelenít meg.
 
 ## Települések
 
-- `lib/config/cities.ts`: a hét tervezett település (Székesfehérvár, Csákvár, Vértesboglár, Tatabánya, Győr, Cegléd, Siófok) `serviceConfirmed: false`. Nincs oldaluk, sitemap-bejegyzésük vagy navigációs linkjük, amíg a szolgáltatási terület nincs megerősítve.
+- `lib/config/cities.ts`: a hét tervezett település (Székesfehérvár, Csákvár, Vértesboglár, Tatabánya, Győr, Cegléd, Pápa) `serviceConfirmed: false`. Nincs oldaluk, sitemap-bejegyzésük vagy navigációs linkjük, amíg a szolgáltatási terület nincs megerősítve.
 - Budapest térsége és a nyolcadik település: egyeztetés alatt, nincs bejegyzés.
 
 ## Márkajavaslat
 
-- Javasolt név: Dugulás Most, domain: dugulasmost.hu. Nem aktív: a `brandName`, a `siteUrl` és a canonical beállítás nem változott.
+- Márka: Dugulás Most. Végleges domain: dugulasmostsos.hu. Az indexelési védelem aktív.
 
 ## Mérés és költségkeret (nincs aktiválva)
 

@@ -31,7 +31,7 @@ export type BusinessConfig = {
 export const businessConfig: BusinessConfig = {
   previewMode: true,
   brandName: 'Dugulás Most',
-  siteUrl: 'https://dugulasmost.hu',
+  siteUrl: 'https://dugulasmostsos.hu',
   fallbackPhoneE164: '+36703443664',
   company: {
     legalName: 'Dobos János e.v.',
@@ -39,10 +39,10 @@ export const businessConfig: BusinessConfig = {
     registryNumber: '62296890',
     taxNumber: '92046715-2-33',
     registryAuthority: 'Nemzeti Adó- és Vámhivatal',
-    contactEmail: '',
-    hostingProvider: '',
-    hostingAddress: '',
-    hostingContact: '',
+    contactEmail: 'dugulasmostsos@gmail.com',
+    hostingProvider: 'Vercel Inc.',
+    hostingAddress: '440 N Barranca Avenue #4133, Covina, CA 91723, Egyesült Államok',
+    hostingContact: 'privacy@vercel.com',
     dataRecipients: '',
     retentionPeriod: '',
   },

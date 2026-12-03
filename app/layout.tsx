@@ -8,15 +8,16 @@ import { assertLaunchReady } from '@/lib/config/launch'
 import './globals.css'
 
 const siteDescription =
-  'Mondja el, hol áll a víz, és melyik településen van a probléma. Ezek alapján lehet egyeztetni a kiszállásról és a várható költségről.'
+  'Gyors és precíz duguláselhárítás, akár 2 órán belüli kiszállással. Nézze meg az induló árakat, és egyeztessen telefonon a kiszállásról.'
 
 export const metadata: Metadata = {
   metadataBase: businessConfig.siteUrl ? new URL(businessConfig.siteUrl) : undefined,
   title: {
-    default: `${businessConfig.brandName} · Lefolyó-dugulás`,
+    default: `Duguláselhárítás | ${businessConfig.brandName}`,
     template: `%s · ${businessConfig.brandName}`,
   },
   description: siteDescription,
+  openGraph: { siteName: businessConfig.brandName, locale: 'hu_HU', type: 'website', description: siteDescription },
   robots: businessConfig.previewMode
     ? { index: false, follow: false }
     : { index: true, follow: true },

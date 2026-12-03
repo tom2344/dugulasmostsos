@@ -118,7 +118,7 @@ async function performGrant(): Promise<void> {
 
 export function grantTracking(): Promise<void> {
   if (!isTrackingConfigured ||
-      !['https://dugulasmost.hu', 'https://www.dugulasmost.hu'].includes(window.location.origin) ||
+      !['https://dugulasmostsos.hu', 'https://www.dugulasmostsos.hu'].includes(window.location.origin) ||
       readConsentCookie() !== 'granted') return Promise.resolve()
 
   grantRequest ??= performGrant().catch(() => {

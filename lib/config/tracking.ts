@@ -13,7 +13,7 @@ export const trackingConfig: {
 
 export const isTrackingConfigured =
   !businessConfig.previewMode &&
-  businessConfig.siteUrl === 'https://dugulasmost.hu' &&
+  businessConfig.siteUrl === 'https://dugulasmostsos.hu' &&
   trackingConfig.callConversion.enabled &&
   /^AW-\d+$/.test(trackingConfig.googleAdsId) &&
   /^[A-Za-z0-9_-]+$/.test(trackingConfig.callConversion.label) &&
