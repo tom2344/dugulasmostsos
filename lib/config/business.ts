@@ -4,9 +4,7 @@ export type CompanyDetails = {
   registryNumber: string
   taxNumber: string
   registryAuthority: string
-  representative: string
   contactEmail: string
-  dataProtectionContact: string
   hostingProvider: string
   hostingAddress: string
   hostingContact: string
@@ -41,9 +39,7 @@ export const businessConfig: BusinessConfig = {
     registryNumber: '62296890',
     taxNumber: '92046715-2-33',
     registryAuthority: 'Nemzeti Adó- és Vámhivatal',
-    representative: '',
     contactEmail: '',
-    dataProtectionContact: '',
     hostingProvider: '',
     hostingAddress: '',
     hostingContact: '',
@@ -63,9 +59,7 @@ export const companyFieldLabels: Record<keyof CompanyDetails, string> = {
   registryNumber: 'cégjegyzékszám',
   taxNumber: 'adószám',
   registryAuthority: 'nyilvántartó hatóság',
-  representative: 'képviselő neve',
   contactEmail: 'kapcsolattartó e-mail-cím',
-  dataProtectionContact: 'adatvédelmi kapcsolattartó',
   hostingProvider: 'tárhely-szolgáltató neve',
   hostingAddress: 'tárhely-szolgáltató címe',
   hostingContact: 'tárhely-szolgáltató elérhetősége',
@@ -83,4 +77,5 @@ export function missingCompanyFieldLabels(
 export function getSiteOrigin(): string {
   return businessConfig.siteUrl.replace(/\/$/, '')
 }
+
 
