@@ -11,7 +11,9 @@ type CityPageProps = {
 }
 
 export function generateStaticParams() {
-  return getApprovedCities().map((city) => ({ city: city.slug }))
+  const cities = getApprovedCities().map((city) => ({ city: city.slug }))
+  // Static export requires a parameter even when all city pages are inactive.
+  return process.env.CF_PAGES === '1' && cities.length === 0 ? [{ city: '_unavailable' }] : cities
 }
 
 export async function generateMetadata({ params }: CityPageProps): Promise<Metadata> {

@@ -27,7 +27,13 @@ export type BusinessConfig = {
   service: ServiceDetails
 }
 
-const hosting = process.env.NETLIFY === 'true'
+const hosting = process.env.CF_PAGES === '1'
+  ? {
+      hostingProvider: 'Cloudflare, Inc.',
+      hostingAddress: '101 Townsend Street, San Francisco, CA 94107, Egyesült Államok',
+      hostingContact: 'legal@cloudflare.com',
+    }
+  : process.env.NETLIFY === 'true'
   ? {
       hostingProvider: 'Netlify, Inc.',
       hostingAddress: '101 2nd Street, San Francisco, CA 94105, Egyesült Államok',

@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+const nextConfig = process.env.CF_PAGES === '1' ? {
+  output: 'export',
+  images: { unoptimized: true },
+} : {
   async headers() {
     return [
       {

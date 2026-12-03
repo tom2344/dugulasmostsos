@@ -63,6 +63,17 @@ export default function AdatkezelesPage() {
         <p className="mt-4 text-muted-ink">Hangfelvétel és leirat nem készül. A telefonkészülék híváslistájára és a számlázási adatokra külön megőrzési szabályok vonatkozhatnak.</p>
       </section>
 
+      {company.hostingProvider === 'Cloudflare, Inc.' && (
+        <section>
+          <h2 className="font-display text-2xl font-semibold">Tárhely és nemzetközi adattovábbítás</h2>
+          <p className="mt-4 text-muted-ink">
+            A webhely tárhelyszolgáltatója a Cloudflare, Inc. (Egyesült Államok). A webhely kiszolgálásához
+            technikai adatokat, például IP-címet kezelhet. Az alkalmazandó adattovábbítási garanciák és a
+            tényleges megőrzési idők ellenőrzése folyamatban van.
+          </p>
+        </section>
+      )}
+
       {company.hostingProvider === 'Netlify, Inc.' && (
         <section>
           <h2 className="font-display text-2xl font-semibold">Tárhely és nemzetközi adattovábbítás</h2>
