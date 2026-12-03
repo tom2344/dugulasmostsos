@@ -9,7 +9,7 @@ Minden üzleti adat központi helyen van.
 - `lib/config/business.ts`
   - `previewMode`: alapértelmezetten `true`. Amíg igaz, a teljes oldal `noindex, nofollow`, és a robots.txt mindent tilt. A hívógombok ettől függetlenül élnek, ha van `fallbackPhoneE164`.
   - `siteUrl`: éles domain (`https://…`). Csak élesben használjuk a canonical-hoz és a sitemap-hez.
-  - `fallbackPhoneE164`: közvetlen telefonszám E.164 formátumban. Jelenleg `+36703443664`, a hívógombok ezt hívják, ha nincs Google-válasz szám. A szám a gombokon és a `tel:` linkekben egyezik. Üresen hagyva a hívógombok letiltva maradnak.
+  - `fallbackPhoneE164`: közvetlen telefonszám E.164 formátumban. Jelenleg `+36303722894`, a hívógombok ezt hívják, ha nincs Google-válasz szám. A szám a gombokon és a `tel:` linkekben egyezik. Üresen hagyva a hívógombok letiltva maradnak.
   - `company`: szolgáltatói adatok (cégnév, székhely, cégjegyzékszám, adószám, nyilvántartó hatóság, képviselő, kapcsolattartó, adatvédelmi kapcsolattartó, tárhely-szolgáltató, címzettek, megőrzési idő).
   - `service`: kiszolgált települések, elérhetőségi idő, díjmegjegyzés. Üresen hagyva az oldal nem állít szolgáltatási adatot.
 - `lib/config/cities.ts`: település-konfiguráció. Alapból üres. Csak a `serviceConfirmed: true` bejegyzések kapnak oldalt a `/dugulaselharitas/[city]` útvonalon; minden más slug 404.

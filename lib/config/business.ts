@@ -44,7 +44,7 @@ export const businessConfig: BusinessConfig = {
   previewMode: true,
   brandName: 'Dugulás Most',
   siteUrl: 'https://dugulasmostsos.hu',
-  fallbackPhoneE164: '+36703443664',
+  fallbackPhoneE164: '+36303722894',
   company: {
     legalName: 'Dobos János e.v.',
     seat: '2315 Szigethalom, Mű út 104.',
