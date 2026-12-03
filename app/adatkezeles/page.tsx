@@ -31,7 +31,7 @@ export default function AdatkezelesPage() {
         <h2 className="font-display text-2xl font-semibold">Kezelt adatok</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-ink">
           <li>Telefonhíváskor: a hívó telefonszáma és az Ön által megadott település, helyiség és tünet.</li>
-          <li>Webhely-látogatáskor a tárhelyszolgáltató (Vercel Inc.) technikai naplókat kezelhet. A naplók pontos adattartalma és megőrzési ideje egyeztetés alatt van.</li>
+          <li>Webhely-látogatáskor a tárhelyszolgáltató ({company.hostingProvider}) technikai naplókat kezelhet. A naplók pontos adattartalma és megőrzési ideje egyeztetés alatt van.</li>
           <li>Hozzájárulás esetén: a hirdetési és mérési követés adatai (lásd lent).</li>
         </ul>
       </section>
@@ -62,6 +62,21 @@ export default function AdatkezelesPage() {
         <h2 className="font-display text-2xl font-semibold">Hívásrögzítés</h2>
         <p className="mt-4 text-muted-ink">Hangfelvétel és leirat nem készül. A telefonkészülék híváslistájára és a számlázási adatokra külön megőrzési szabályok vonatkozhatnak.</p>
       </section>
+
+      {company.hostingProvider === 'Netlify, Inc.' && (
+        <section>
+          <h2 className="font-display text-2xl font-semibold">Tárhely és nemzetközi adattovábbítás</h2>
+          <p className="mt-4 text-muted-ink">
+            A webhely tárhelyszolgáltatója a Netlify, Inc. (Egyesült Államok). A szolgáltatás nyújtása során a Netlify
+            technikai adatokat, például IP-címet kezelhet. A Netlify adatfeldolgozási megállapodása az alkalmazandó
+            esetekben uniós általános szerződési feltételeket tartalmaz. A konkrét adattovábbítási útvonalak,
+            garanciák és megőrzési idők ellenőrzése folyamatban van.
+          </p>
+          <p className="mt-3 text-muted-ink">
+            <a className="underline" href="https://www.netlify.com/pdf/netlify-dpa.pdf">A Netlify adatfeldolgozási feltételei</a>
+          </p>
+        </section>
+      )}
 
       <section id="sutik">
           <h2 className="font-display text-2xl font-semibold">Sütik, hozzájárulás és hirdetési mérés</h2>

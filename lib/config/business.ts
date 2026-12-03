@@ -27,6 +27,18 @@ export type BusinessConfig = {
   service: ServiceDetails
 }
 
+const hosting = process.env.NETLIFY === 'true'
+  ? {
+      hostingProvider: 'Netlify, Inc.',
+      hostingAddress: '101 2nd Street, San Francisco, CA 94105, Egyesült Államok',
+      hostingContact: 'support@netlify.com',
+    }
+  : {
+      hostingProvider: 'Vercel Inc.',
+      hostingAddress: '440 N Barranca Avenue #4133, Covina, CA 91723, Egyesült Államok',
+      hostingContact: 'privacy@vercel.com',
+    }
+
 // Keep previewMode true until the phone number, legal details, and confirmed service data are in place.
 export const businessConfig: BusinessConfig = {
   previewMode: true,
@@ -40,9 +52,7 @@ export const businessConfig: BusinessConfig = {
     taxNumber: '92046715-2-33',
     registryAuthority: 'Nemzeti Adó- és Vámhivatal',
     contactEmail: 'dugulasmostsos@gmail.com',
-    hostingProvider: 'Vercel Inc.',
-    hostingAddress: '440 N Barranca Avenue #4133, Covina, CA 91723, Egyesült Államok',
-    hostingContact: 'privacy@vercel.com',
+    ...hosting,
     dataRecipients: '',
     retentionPeriod: '',
   },
