@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Clock, ShieldCheck } from 'lucide-react'
+import { Clock, ReceiptText } from 'lucide-react'
 import { businessConfig } from '@/lib/config/business'
 import { CallButton } from '@/components/call-button'
 
@@ -22,11 +22,10 @@ export function Hero() {
               <Clock aria-hidden="true" className="size-5 shrink-0" />
               Akár 2 órán belüli kiszállás
             </li>
-            {/* Keep this claim preview-only until guarantee and invoicing are confirmed. */}
             {businessConfig.previewMode && (
               <li className="flex items-center gap-2">
-                <ShieldCheck aria-hidden="true" className="size-5 shrink-0" />
-                Garanciával és számlaképesen dolgozunk
+                <ReceiptText aria-hidden="true" className="size-5 shrink-0" />
+                Számlaképes szolgáltatás
               </li>
             )}
           </ul>
@@ -54,3 +53,4 @@ export function Hero() {
     </section>
   )
 }
+
