@@ -76,3 +76,14 @@ Jelentésben adja meg: az oldal útvonalát, a viewport méretét, a böngésző
 - Közvetlen telefonszám és elérhetőségi idő.
 - Google Ads-azonosító, konverziós címke és a hozzájárulási folyamat tesztje, mielőtt bármilyen szkript aktiválódna.
 - Hívásrögzítés nincs; ezt az állítást minden változtatásnál ellenőrizni kell.
+
+## Google Ads webes hívásmérés és elszámolás
+
+- Ügyfélazonosító: 373-230-1980. Ezt a Google Ads-fiók kiválasztásához használd. A címkéhez a Google által kiadott AW-azonosító és a webes híváskonverzió külön címkéje szükséges.
+- Élesítés jóváhagyása után, a megfelelő konverziótulajdonos fiókban nyisd meg a Célok → Konverziók → Összegzés felületet. Hozz létre webhelylátogatásból érkező telefonhívás műveletet Google átirányítási számmal. A webhelyen megjelenő és továbbítási célként használt üzleti szám a +36303722894. A natív telefonos kódrészletből másold ki az AW-azonosítót és a konverziós címkét a lib/config/tracking.ts googleAdsId és callConversion.label mezőibe. Az alapértelmezett delivery értéke google-tag.
+- A kampányoptimalizálási hívásművelet minimális időtartama 60 másodperc. A megfelelő kampánycélhoz elsődleges műveletként add hozzá jóváhagyás után. A webes hívás és a hirdetés híváseleme külön forrás. Ha híváselemet is használsz, a jelentésben különítsd el a kettőt.
+- Az elszámolási időszakban a Jelentésszerkesztő Hívásrészletek riportjában a webes hívásforrásra szűrj. Az adott fiókban külön ellenőrizd a rövid és nem fogadott teszthívások megjelenését. Az összesíthető, ténylegesen rögzített és hozzárendelhető hívásokat a hívás dátuma szerint számold, időtartamküszöb nélkül. A Konverziók oszlop a licitoptimalizálásra szolgál. Az ügynökség csak összesített darabszámot kapjon. Hangrögzítés, átírás és hívóadat-export maradjon kikapcsolva.
+- Aktiválás előtt ellenőrizd a végleges HTTPS-domaint, a hozzájárulásos címkebetöltést, a Google-szám megjelenését és továbbítását, valamint a hívásrészletek és konverziók egyezését a tesztesetekkel. Próbák: hosszú fogadott hívás, rövid fogadott hívás, nem fogadott hívás és tárcsázás nélküli gombnyomás. A hozzájárulás nélkül a közvetlen számra érkező hívások nem mérhetők ezzel a webes integrációval.
+- Most a callConversion.enabled értéke false, az azonosító és a címke üres, az előnézeti mód aktív. A pages.dev cím nem engedélyezett mérési domain.
+
+Források: [Webes telefonhívások mérése](https://support.google.com/google-ads/answer/6095883), [Hívásrészletek](https://support.google.com/google-ads/answer/9099302), [hívásszám és konverzió](https://support.google.com/google-ads/answer/7180997), [Consent Mode](https://developers.google.com/tag-platform/security/concepts/consent-mode).
