@@ -29,7 +29,8 @@ export default function ImpresszumPage() {
   return (
     <LegalDraft title="Impresszum" fields={impresszumFields} showMissingSummary={false}>
       <section>
-        <h2 className="font-display text-2xl font-bold">Szolgáltató</h2>
+        <h2 className="font-display text-2xl font-bold">Tervezett szolgáltató</h2>
+        <p className="mt-4 text-muted-ink">A nyilvántartási adatok a tervezett szolgáltatóra vonatkoznak. A tényleges szolgáltatói szerep megerősítése folyamatban van.</p>
         <LegalDetailList
           items={[
             { label: 'Szolgáltató neve', value: detailOr(company.legalName, labels.legalName) },
@@ -75,3 +76,4 @@ Engedélyköteles tevékenység esetén közzé kell tenni az engedélyező hat�
     </LegalDraft>
   )
 }
+
