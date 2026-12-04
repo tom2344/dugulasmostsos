@@ -8,12 +8,27 @@
 - A fogyasztói Gmail külön szolgáltatói adatfolyam. A Google a fogyasztói Gmailhez nem biztosít DPA-t. Dokumentálni kell a konkrét szerepet és adattovábbítást. Ha a levelező az ügyfél nevében adatfeldolgozóként működik, GDPR 28. cikk szerinti feltételeket nyújtó üzleti szolgáltatás kell.
 - A számlaadatoknál az Art. 78. § (3) szerinti elévülési kritérium és az adott adózási mód külön előírása irányadó. A fogyasztói panaszokra és érdemi válaszokra az Fgytv. 17/A. § (7) szerinti három év alkalmazandó. E-mail és készülékes híváslista esetében meg kell állapítani a tényleges törlési pontot és dokumentálni az eltérő jogi megőrzési célra kiválasztott rekordokat.
 
+## Képesítés és szerepek
+
+Az ügyfél megerősítette, hogy a szolgáltatást végző meghatalmazott rendelkezik a szükséges szakmai képesítéssel. A képesítési adat és az okirat száma nem kerül a weboldalra. A megerősítés nem hatósági okirat-ellenőrzés. A weboldal és a Google Ads kezelését az ügynökség végzi, a riportolás aggregált. A riportok tartalma és a platform-hozzáférés terjedelme külön kérdés.
+
+## Bevezetésre előkészített megőrzési és hozzáférési rend
+
+| Adat | Törlési vagy felülvizsgálati esemény | Hozzáférés |
+|---|---|---|
+| Érdeklődői e-mail, készülékes híváslista | Az ügy lezárásakor és a szükséges visszahívás után törlendő. A lezáratlan ügyeket havi felülvizsgálatkor kell átnézni. A panaszhoz, jogvitához vagy adózáshoz szükséges tételeket külön célhoz kell rendelni. | A vállalkozás meghatalmazottja |
+| Megrendelési és teljesítési adatok | Teljesítés és elszámolás után csak a fennmaradó adóügyi, panaszkezelési vagy konkrét jogi igényhez szükséges tételek maradnak. Jogvita esetén a végleges lezárás és a vonatkozó elévülés után törlendők. | A vállalkozás meghatalmazottja, a jogszerűen kijelölt közreműködő szükség szerint |
+| Adóügyi és fogyasztói panasz iratok | Az irányadó adójogi megőrzés végén, illetve a panasz és érdemi válasz esetén három év után, eltérő jogszerű megőrzési kötelezettség hiányában. | Meghatalmazott és az igazolt feladatához szükséges címzett |
+| Tárhelynapló | A szolgáltató beállítása szerint. Üzemeltetési hibához vagy incidenshez kimentett adat az ügy lezárásakor törlendő, ha további jogszerű cél nincs. Rendszeres egyedi naplóexport ne készüljön. | Csak feladat szerint jóváhagyott hozzáférés |
+| Hirdetési és hívásriport | Kizárólag összesített kimutatás kerüljön az ügynökséghez. Hívószámot, hívóazonosítót és egyedi hívásnaplót nem exportálunk. A fiók egyedi hívásadataihoz való hozzáférést a mérés előtt ellenőrizni kell. | Ügynökség: összesített riport. Egyedi fiókadat: csak kijelölt, jogosult személy |
+
+A meghatalmazott vezeti be a törlési rendet a postafiókban és a telefonon. A felülvizsgálatról elegendő a dátum, a művelet és az esetleges megőrzési ok, a törölt ügyféladatokat nem kell a nyilvántartásban megismételni. Incidens vagy jogvita miatti zárolás legyen korlátozott, indokolt és felülvizsgált.
+
 ## Ténylegesen fennmaradó ellenőrzések
 
-1. A 432203 alá sorolt épületen belüli lefolyótisztítást végző személy előírt képesítése és a foglalkoztatási/felügyeleti feltétel, ha alkalmazandó. Az EVNY a tevékenység bejegyzését igazolja.
-2. Az ügyfél fiókjaiban ellenőrizendő a számlázó és az esetleges könyvelő/SaaS címzetti szerepe, a telefonos és levelezési törlési szabály, a tárhely naplóhozzáférése, továbbá az adatfeldolgozói szerződések és EGT-n kívüli továbbítás.
-3. Ügynökség: a forráskód kezelése és a statikus telepítés önmagában nem igazol ügyféladat-hozzáférést. Az Ads- és Cloudflare-jogosultságokat a fiókban ellenőrizni kell. Az ügynökség aggregált kimutatást kapjon. Ha az ügyfél utasítására személyes adatot érhet el vagy kezelhet, az adatkezelés kezdete előtt rögzítendő a szerződés tárgya, időtartama, célja, adatkategóriái, az utasítások, titoktartás, hozzáférés, alvállalkozók, incidensjelzés, érintetti segítség, törlés és audit a GDPR 28. cikke szerint.
-4. A Google Ads webes hívásmérés ki van kapcsolva. A 60 másodperces konverzió a Google Ads fiókbeállítása. Jóváhagyás után ellenőrizendő a Google-termék adott funkciójára irányadó feltétel, címzettek, sütik, hívásadatok, megőrzés és adattovábbítás, továbbá a Tag Assistant, a tényleges számcsere és próbahívás. A Google hívásriportja egyes esetekben hívószámot is mutathat. Az elszámoláshoz csak aggregált adat adható át, a tényleges lefedettséget mérni kell.
+1. Az ügyfél fiókjaiban ellenőrizendő a számlázó és az esetleges könyvelő/SaaS címzetti szerepe, a telefonos és levelezési törlési szabály, a tárhely naplóhozzáférése, továbbá az adatfeldolgozói szerződések és EGT-n kívüli továbbítás.
+2. Ügynökség: a forráskód kezelése és a statikus telepítés önmagában nem igazol ügyféladat-hozzáférést. Az Ads- és Cloudflare-jogosultságokat a fiókban ellenőrizni kell. Az ügynökség aggregált kimutatást kapjon. Ha az ügyfél utasítására személyes adatot érhet el vagy kezelhet, az adatkezelés kezdete előtt rögzítendő a szerződés tárgya, időtartama, célja, adatkategóriái, az utasítások, titoktartás, hozzáférés, alvállalkozók, incidensjelzés, érintetti segítség, törlés és audit a GDPR 28. cikke szerint.
+3. A Google Ads webes hívásmérés ki van kapcsolva. A 60 másodperces konverzió a Google Ads fiókbeállítása. Jóváhagyás után ellenőrizendő a Google-termék adott funkciójára irányadó feltétel, címzettek, sütik, hívásadatok, megőrzés és adattovábbítás, továbbá a Tag Assistant, a tényleges számcsere és próbahívás. A Google hívásriportja egyes esetekben hívószámot is mutathat. Az elszámoláshoz csak aggregált adat adható át, a tényleges lefedettséget mérni kell.
 
 ## Hivatalos források
 

@@ -32,7 +32,7 @@ export default function AdatkezelesPage() {
         <h2 className="font-display text-2xl font-semibold">Kezelt adatok</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-ink">
           <li>Telefonhíváskor: a hívó telefonszáma és az Ön által megadott település, helyiség és tünet.</li>
-          <li>Webhely-látogatáskor a tárhelyszolgáltató ({company.hostingProvider}) technikai naplókat kezelhet. A naplók pontos adattartalma és megőrzési ideje egyeztetés alatt van.</li>
+          <li>Webhely-látogatáskor a tárhelyszolgáltató ({company.hostingProvider}) technikai naplókat kezelhet. A kiszolgálás és az oldal védelme során ilyen adat lehet az IP-cím, a kért cím és a kérés időpontja.</li>
           <li>Megrendeléskor és számlázáskor: kapcsolattartási adatok, a kiszállás címe, a szolgáltatás és a számla jogszabályban előírt adatai.</li>
           <li>E-mailes megkereséskor: a feladó e-mail-címe és az üzenetben megadott adatok.</li>
         </ul>
@@ -55,11 +55,12 @@ export default function AdatkezelesPage() {
       <section>
         <h2 className="font-display text-2xl font-semibold">Címzettek és megőrzési idő</h2>
         <ul className="mt-4 list-disc space-y-3 pl-5 text-muted-ink">
-          <li>Ügyfélszolgálat: a vállalkozás meghatalmazottja kezeli a megkereséseket. E-mailes megkeresés esetén az üzenetet a Google Gmail szolgáltatása továbbítja és tárolja. A megkeresések és a készülék híváslistájának tényleges törlési rendje egyeztetés alatt áll.</li>
+          <li>Ügyfélszolgálat: a vállalkozás meghatalmazottja kezeli a megkereséseket. E-mailes megkeresés esetén az üzenetet a Google Gmail szolgáltatása továbbítja és tárolja. A megkeresések és a híváslista megőrzésének tervezett határa az ügy lezárása és a szükséges visszahívás befejezése. Panasz, jogvita vagy jogszabályi iratmegőrzés esetén csak az adott ügyhöz szükséges adatok maradnak meg a rájuk vonatkozó határidőig. A törlési rend bevezetése folyamatban van.</li>
           <li>Számlázás: az alkalmazandó adójogszabály szerinti időtartamig. Az adóügyi iratok megőrzését főszabályként az adómegállapításhoz való jog elévülése határozza meg a 2017. évi CL. törvény 78. § (3) bekezdése szerint. Jogszabály alapján a NAV számlaadatokat kaphat.</li>
           <li>Fogyasztói panasz: a panasz vagy jegyzőkönyv és az érdemi válasz másolatának megőrzési ideje három év. Az ellenőrző hatóság kérésére ezeket be kell mutatni.</li>
-          <li>Tárhely és forgalomvédelem: a Cloudflare technikai adatokat, például IP-címet és a kérés adatait kezeli. Az alkalmazott fiókban elérhető naplók és a Google-postafiók adatkezelési feltételeinek ellenőrzése folyamatban van.</li>
+          <li>Tárhely és forgalomvédelem: a Cloudflare technikai adatokat, például IP-címet és a kérés adatait kezeli. Az üzemeltetési hozzáférések és a levelezőszolgáltatás szerződéses feltételeinek ellenőrzése folyamatban van.</li>
         </ul>
+        <p className="mt-4 text-muted-ink">A weboldalt és a hirdetéseket kezelő közreműködő riportolásra összesített statisztikát használ. A weboldal nem küld részére ügyfélmegkeresést vagy hívószámot.</p>
       </section>
 
       <section>
