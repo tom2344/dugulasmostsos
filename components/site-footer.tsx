@@ -9,6 +9,7 @@ export function SiteFooter() {
       <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-6 px-5 py-10 pb-28 md:flex-row md:items-center md:justify-between md:px-8 md:pb-10">
         <div className="flex flex-col gap-4">
           <p className="font-display text-lg font-semibold">{businessConfig.brandName}</p>
+          <p className="text-sm text-muted-ink">{businessConfig.service.hoursText}</p>
           <CallButton placement="footer" className="w-fit" />
         </div>
         <nav aria-label="Lábléc navigáció">

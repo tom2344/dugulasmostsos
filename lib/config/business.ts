@@ -1,3 +1,5 @@
+import { getApprovedCities } from './cities'
+
 export type CompanyDetails = {
   legalName: string
   seat: string
@@ -15,6 +17,8 @@ export type CompanyDetails = {
 export type ServiceDetails = {
   serviceAreas: string[]
   hoursText: string
+  opens: string
+  closes: string
   priceNote: string
 }
 
@@ -46,6 +50,9 @@ const hosting = process.env.CF_PAGES === '1'
     }
 
 // Keep previewMode true until the phone number, legal details, and confirmed service data are in place.
+const opens = '08:00'
+const closes = '20:00'
+
 export const businessConfig: BusinessConfig = {
   previewMode: true,
   brandName: 'Dugulás Most',
@@ -63,8 +70,10 @@ export const businessConfig: BusinessConfig = {
     retentionPeriod: '',
   },
   service: {
-    serviceAreas: [],
-    hoursText: '',
+    serviceAreas: getApprovedCities().map((city) => city.name),
+    hoursText: `Telefonon mindennap ${opens} és ${closes} között érhet el minket.`,
+    opens,
+    closes,
     priceNote: '',
   },
 }
@@ -72,7 +81,7 @@ export const businessConfig: BusinessConfig = {
 export const companyFieldLabels: Record<keyof CompanyDetails, string> = {
   legalName: 'cégnév',
   seat: 'székhely',
-  registryNumber: 'cégjegyzékszám',
+  registryNumber: 'egyéni vállalkozói nyilvántartási szám',
   taxNumber: 'adószám',
   registryAuthority: 'nyilvántartó hatóság',
   contactEmail: 'kapcsolattartó e-mail-cím',

@@ -1,5 +1,6 @@
 import { CallButton } from '@/components/call-button'
 import { PriceList } from '@/components/price-list'
+import { businessConfig } from '@/lib/config/business'
 import type { CityConfig } from '@/lib/config/cities'
 
 export function CityContent({ city }: { city: CityConfig }) {
@@ -11,9 +12,10 @@ export function CityContent({ city }: { city: CityConfig }) {
             Lefolyó-dugulás · {city.name}
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight md:text-6xl">
-            Lefolyó-dugulás: {city.name}
+            Duguláselhárítás – {city.name}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-ink">{city.localIntro}</p>
+          <p className="mt-4 text-sm text-muted-ink">{businessConfig.service.hoursText}</p>
           <div className="mt-10">
             <CallButton placement={`city-${city.slug}`} />
           </div>

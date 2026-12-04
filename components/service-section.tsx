@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import { getApprovedCities } from '@/lib/config/cities'
 import { businessConfig } from '@/lib/config/business'
 
 const quoteQuestions = [
@@ -7,7 +9,8 @@ const quoteQuestions = [
 ]
 
 export function ServiceSection() {
-  const { serviceAreas, priceNote } = businessConfig.service
+  const { priceNote } = businessConfig.service
+  const cities = getApprovedCities()
 
   return (
     <section id="menet" aria-labelledby="service-title" className="scroll-mt-20 border-b border-line bg-canvas">
@@ -19,11 +22,16 @@ export function ServiceSection() {
           <p className="mt-5 max-w-md leading-relaxed text-muted-ink">
             {priceNote || 'A végösszeg a dugulás típusától és összetettségétől függ. A munka megkezdése előtt egyeztetjük.'}
           </p>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-ink">
-            {serviceAreas.length > 0
-              ? `Kiszolgált települések: ${serviceAreas.join(', ')}.`
-              : 'A kiszolgált települések véglegesítés alatt állnak. Híváskor mondja meg, melyik településen van a dugulás.'}
-          </p>
+          <h3 className="mt-4 text-sm font-bold">Kiszolgált települések</h3>
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-ink">
+            {cities.map((city) => (
+              <li key={city.slug}>
+                <Link href={`/dugulaselharitas/${city.slug}`} className="underline underline-offset-4">
+                  {city.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
         <div>
           <h3 className="font-display text-2xl font-bold">Kérdezze meg az árajánlatnál</h3>

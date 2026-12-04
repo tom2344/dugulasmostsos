@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { Clock, ReceiptText } from 'lucide-react'
+import { businessConfig } from '@/lib/config/business'
 import { CallButton } from '@/components/call-button'
 
 export function Hero() {
@@ -32,6 +33,7 @@ export function Hero() {
               Felismeri a tünetet?
             </a>
           </div>
+          <p className="mt-4 text-sm text-ivory/85">{businessConfig.service.hoursText}</p>
           <p className="mt-8 max-w-xl border-l-2 border-mint pl-4 text-sm leading-relaxed text-ivory/80">
             Hívás előtt készítse elő: a települést, a helyiséget és azt, hogy mikor kezdődött a probléma.
           </p>

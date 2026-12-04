@@ -25,13 +25,13 @@ const impresszumFields: (keyof CompanyDetails)[] = [
 ]
 
 export default function ImpresszumPage() {
-  const { company } = businessConfig
+  const { company, service } = businessConfig
 
   return (
     <LegalDraft title="Impresszum" fields={impresszumFields} showMissingSummary={false}>
       <section>
-        <h2 className="font-display text-2xl font-bold">Tervezett szolgáltató</h2>
-        <p className="mt-4 text-muted-ink">A nyilvántartási adatok a tervezett szolgáltatóra vonatkoznak. A tényleges szolgáltatói szerep megerősítése folyamatban van.</p>
+        <h2 className="font-display text-2xl font-bold">Szolgáltató</h2>
+        <p className="mt-4 text-muted-ink">A szolgáltatást Dobos János e.v. neve alatt végzik és számlázzák.</p>
         <LegalDetailList
           items={[
             { label: 'Szolgáltató neve', value: detailOr(company.legalName, labels.legalName) },
@@ -40,6 +40,7 @@ export default function ImpresszumPage() {
               label: 'Székhely vagy telephely, ezek hiányában lakcím',
               value: detailOr(company.seat, labels.seat),
             },
+            { label: 'Telefonos elérhetőség', value: service.hoursText },
             { label: 'Kapcsolattartó e-mail', value: detailOr(company.contactEmail, labels.contactEmail) },
             { label: 'Adószám (áfaalany esetén)', value: detailOr(company.taxNumber, labels.taxNumber) },
           ]}

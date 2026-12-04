@@ -15,7 +15,7 @@ export function PriceList() {
           A feltüntetett összegek indulóárak. A végösszeg a dugulás típusától és összetettségétől függ. A munka megkezdése előtt egyeztetjük.
         </p>
         <p className="mt-2 max-w-2xl leading-relaxed text-muted-ink">
-          A kiszállási díj településtől függ, pontos összegéről telefonon adunk tájékoztatást.
+          A kiszállási díj településtől függ, pontos összegéről telefonon adunk tájékoztatást. A szolgáltatási és kiszállási díjon felül nincs további díj.
         </p>
 
         <div className="mt-10 overflow-x-auto border-y border-line">

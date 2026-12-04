@@ -16,13 +16,13 @@ export default function AdatkezelesPage() {
       <section>
         <h2 className="font-display text-2xl font-semibold">Szolgáltató és adatkezelői szerep</h2>
           <p className="mt-3 text-muted-ink">
-            Az alábbiakban szereplő egyéni vállalkozó a tervezett szolgáltató. Az adatkezelő kilétét és az egyes adatkezelési szerepeket a tényleges működés alapján véglegesítjük.
+            A szolgáltatást Dobos János e.v. neve alatt végzik és számlázzák. A tájékoztató az adatkezelő és a közreműködők szerepének véglegesítéséig tervezet.
           </p>
         <LegalDetailList
           items={[
             { label: 'Neve', value: detailOr(company.legalName, labels.legalName) },
             { label: 'Székhely', value: detailOr(company.seat, labels.seat) },
-            { label: 'Üzleti e-mail (az adatvédelmi kapcsolattartásra kijelölt cím megerősítés alatt)', value: detailOr(company.contactEmail, labels.contactEmail) },
+            { label: 'Kapcsolattartó e-mail', value: detailOr(company.contactEmail, labels.contactEmail) },
           ]}
         />
       </section>
@@ -32,8 +32,9 @@ export default function AdatkezelesPage() {
         <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-ink">
           <li>Telefonhíváskor: a hívó telefonszáma és az Ön által megadott település, helyiség és tünet.</li>
           <li>Webhely-látogatáskor a tárhelyszolgáltató ({company.hostingProvider}) technikai naplókat kezelhet. A naplók pontos adattartalma és megőrzési ideje egyeztetés alatt van.</li>
-          <li>Hozzájárulás esetén: a hirdetési és mérési követés adatai (lásd lent).</li>
+          <li>E-mailes megkereséskor: a feladó e-mail-címe és az üzenetben megadott adatok.</li>
         </ul>
+        <p className="mt-4 text-muted-ink">A beérkező ügyfélmegkereséseket egy kijelölt személy kezeli. Külön ügyféladatbázist nem használnak. A postafiókban, a híváslistában és a számlázás során keletkező adatok ettől külön kezelendők.</p>
       </section>
 
       <section>

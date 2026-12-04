@@ -12,20 +12,25 @@ export type CityConfig = {
   faqs: CityFaq[]
 }
 
-function draftCity(slug: string, name: string): CityConfig {
-  return { slug, name, serviceConfirmed: false, neighborhoods: [], localIntro: '', faqs: [] }
+function confirmedCity(slug: string, name: string, location: string): CityConfig {
+  return {
+    slug,
+    name,
+    serviceConfirmed: true,
+    neighborhoods: [],
+    localIntro: `Duguláselhárítást vállalunk ${location}. WC-, mosogató- vagy lefolyódugulás esetén telefonon egyeztetjük a kiszállást és a várható díjat.`,
+    faqs: [],
+  }
 }
 
-// Draft entries stay unapproved (serviceConfirmed: false): no page, 404, sitemap entry, or navigation link
-// until the service area is confirmed. The Budapest area and an eighth city are pending and have no entry yet.
 export const cityConfigs: CityConfig[] = [
-  draftCity('szekesfehervar', 'Székesfehérvár'),
-  draftCity('csakvar', 'Csákvár'),
-  draftCity('vertesboglar', 'Vértesboglár'),
-  draftCity('tatabanya', 'Tatabánya'),
-  draftCity('gyor', 'Győr'),
-  draftCity('cegled', 'Cegléd'),
-  draftCity('papa', 'Pápa'),
+  confirmedCity('gyor', 'Győr', 'Győrben'),
+  confirmedCity('szekesfehervar', 'Székesfehérvár', 'Székesfehérváron'),
+  confirmedCity('tatabanya', 'Tatabánya', 'Tatabányán'),
+  confirmedCity('papa', 'Pápa', 'Pápán'),
+  confirmedCity('cegled', 'Cegléd', 'Cegléden'),
+  confirmedCity('csakvar', 'Csákvár', 'Csákváron'),
+  confirmedCity('vertesboglar', 'Vértesboglár', 'Vértesbogláron'),
 ]
 
 export function getApprovedCities(): CityConfig[] {

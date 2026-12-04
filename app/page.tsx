@@ -29,9 +29,32 @@ export default function HomePage() {
     url: businessConfig.siteUrl,
     inLanguage: 'hu-HU',
   }
+  const service = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: 'Duguláselhárítás',
+    areaServed: businessConfig.service.serviceAreas.map((name) => ({ '@type': 'City', name })),
+    provider: {
+      '@type': 'Organization',
+      name: businessConfig.brandName,
+      url: businessConfig.siteUrl,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer service',
+        telephone: businessConfig.fallbackPhoneE164,
+        email: businessConfig.company.contactEmail,
+        hoursAvailable: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: businessConfig.service.opens,
+          closes: businessConfig.service.closes,
+        },
+      },
+    },
+  }
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([website, service]).replace(/</g, '\\u003c') }} />
       <Hero />
       <ProblemsSection />
       <ServiceSection />
