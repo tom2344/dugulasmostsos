@@ -68,7 +68,7 @@ export default function ImpresszumPage() {
       <section>
         <h2 className="font-display text-2xl font-bold">Ügyfélszolgálat és panaszkezelés</h2>
         <p className="mt-4 text-muted-ink">
-          Panaszt a fenti üzleti e-mail-címen vagy postai úton a szolgáltató székhelyére küldhet.
+          Panaszt a fenti üzleti e-mail-címen vagy postai úton a szolgáltató székhelyére küldhet. A munka helyszínét és részleteit telefonon is egyeztetheti.
           Fogyasztói jogvita esetén az egyeztetést követően az illetékes békéltető testülethez fordulhat.
           <a className="ml-1 underline" href="https://nkfh.gov.hu/">A Nemzeti Kereskedelmi és Fogyasztóvédelmi Hatóság tájékoztatói</a>
         </p>

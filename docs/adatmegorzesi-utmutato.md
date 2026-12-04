@@ -10,6 +10,8 @@
 | Számla, nyugta és adóügyi bizonylat | Az alkalmazandó adóügyi megőrzési idő letelt. | Főszabály szerint az adómegállapításhoz való jog elévülése irányadó. Kövesd az adózási módhoz tartozó külön szabályt, és ellenőrzés, önellenőrzés vagy jogvita alatt egyeztess a megsemmisítés előtt. |
 | Fogyasztói panasz és válasz | Az irat a törvényi hároméves megőrzés alá esik. | Őrizd meg a panaszt vagy a szóbeli panasz jegyzőkönyvét és az érdemi válasz másolatát. A határidő után töröld, kivéve, ha folyamatban lévő ügy vagy egyéb jogi kötelezettség indokolja a további tárolást. |
 
+A meglévő Gmail-címen fogadj általános kérdést és visszahívási kérést. Részletes helyszíni adatot telefonon is egyeztethetsz. Bankkártyaadatot vagy igazolványmásolatot ne kérj e-mailben, és ne továbbíts ügyféladatot az ügynökségnek. Az adatvédelmi kérelmek postán is benyújthatók a vállalkozás székhelyére.
+
 Havonta nézd át a függő ügyeket, a postafiók törölt elemeit és a híváslistát. Ellenőrizd, hogy a levelező vagy a telefon szinkronizál-e másik eszközre. A törlést az elérhető példányokon végezd el. Ha a szolgáltató mentésében az adat átmenetileg tovább megvan, kövesd a szolgáltató dokumentált mentési és törlési rendjét.
 
 A felülvizsgálatról elég a dátum, az adatkategória, az elvégzett művelet és a kivétel oka. Ügyfélnevet és telefonszámot ne másolj a felülvizsgálati naplóba. A jogosultsági vagy törlési kérelmeket a vállalkozás meghatalmazottja intézi. Az ügynökség riportjába csak összesített darabszám és teljesítményadat kerülhet.
