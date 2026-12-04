@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { LegalDetailList, LegalDraft, detailOr } from '@/components/legal-draft'
+import { isTrackingConfigured } from '@/lib/config/tracking'
 import { businessConfig, companyFieldLabels as labels } from '@/lib/config/business'
 
 export const metadata: Metadata = {
@@ -12,17 +13,17 @@ export default function AdatkezelesPage() {
   const { company } = businessConfig
 
   return (
-    <LegalDraft title="Adatkezelési tájékoztató">
+    <LegalDraft title="Adatkezelési tájékoztató" showMissingSummary={false}>
       <section>
         <h2 className="font-display text-2xl font-semibold">Szolgáltató és adatkezelői szerep</h2>
           <p className="mt-3 text-muted-ink">
-            A szolgáltatást Dobos János e.v. neve alatt végzik és számlázzák. A tájékoztató az adatkezelő és a közreműködők szerepének véglegesítéséig tervezet.
+            Az ügyfélmegkeresésekkel, a szolgáltatás teljesítésével és a számlázással kapcsolatos adatkezelő Dobos János e.v. Az adatvédelmi kérelmeket a vállalkozás meghatalmazottja intézi az alábbi címen.
           </p>
         <LegalDetailList
           items={[
             { label: 'Neve', value: detailOr(company.legalName, labels.legalName) },
             { label: 'Székhely', value: detailOr(company.seat, labels.seat) },
-            { label: 'Kapcsolattartó e-mail', value: detailOr(company.contactEmail, labels.contactEmail) },
+            { label: 'Ügyfélszolgálati és adatvédelmi e-mail', value: detailOr(company.contactEmail, labels.contactEmail) },
           ]}
         />
       </section>
@@ -32,6 +33,7 @@ export default function AdatkezelesPage() {
         <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-ink">
           <li>Telefonhíváskor: a hívó telefonszáma és az Ön által megadott település, helyiség és tünet.</li>
           <li>Webhely-látogatáskor a tárhelyszolgáltató ({company.hostingProvider}) technikai naplókat kezelhet. A naplók pontos adattartalma és megőrzési ideje egyeztetés alatt van.</li>
+          <li>Megrendeléskor és számlázáskor: kapcsolattartási adatok, a kiszállás címe, a szolgáltatás és a számla jogszabályban előírt adatai.</li>
           <li>E-mailes megkereséskor: a feladó e-mail-címe és az üzenetben megadott adatok.</li>
         </ul>
         <p className="mt-4 text-muted-ink">A beérkező ügyfélmegkereséseket egy kijelölt személy kezeli. Külön ügyféladatbázist nem használnak. A postafiókban, a híváslistában és a számlázás során keletkező adatok ettől külön kezelendők.</p>
@@ -44,19 +46,20 @@ export default function AdatkezelesPage() {
             Telefonos egyeztetés, kiszállás és várható díj egyeztetése: GDPR 6. cikk (1) bekezdés b) pont, a szerződéskötést megelőző lépések.
           </li>
           <li>
-            Hirdetési és mérési követés (Google Ads, Consent Mode v2): GDPR 6. cikk (1) bekezdés a) pont, az Ön hozzájárulása.
+            Számlázás, adóügyi iratmegőrzés és a fogyasztói panaszok kezelése: jogi kötelezettség, GDPR 6. cikk (1) bekezdés c) pont.
           </li>
+          <li>A weboldal elérhetősége és védelme, valamint a szerződéskötéshez nem kapcsolódó általános kérdések megválaszolása: a vállalkozás jogos érdeke, GDPR 6. cikk (1) bekezdés f) pont.</li>
         </ul>
       </section>
 
       <section>
         <h2 className="font-display text-2xl font-semibold">Címzettek és megőrzési idő</h2>
-        <LegalDetailList
-          items={[
-            { label: 'Címzettek', value: detailOr(company.dataRecipients, labels.dataRecipients) },
-            { label: 'Megőrzési idő', value: detailOr(company.retentionPeriod, labels.retentionPeriod) },
-          ]}
-        />
+        <ul className="mt-4 list-disc space-y-3 pl-5 text-muted-ink">
+          <li>Ügyfélszolgálat: a vállalkozás meghatalmazottja kezeli a megkereséseket. E-mailes megkeresés esetén az üzenetet a Google Gmail szolgáltatása továbbítja és tárolja. A megkeresések és a készülék híváslistájának tényleges törlési rendje egyeztetés alatt áll.</li>
+          <li>Számlázás: az alkalmazandó adójogszabály szerinti időtartamig. Az adóügyi iratok megőrzését főszabályként az adómegállapításhoz való jog elévülése határozza meg a 2017. évi CL. törvény 78. § (3) bekezdése szerint. Jogszabály alapján a NAV számlaadatokat kaphat.</li>
+          <li>Fogyasztói panasz: a panasz vagy jegyzőkönyv és az érdemi válasz másolatának megőrzési ideje három év. Az ellenőrző hatóság kérésére ezeket be kell mutatni.</li>
+          <li>Tárhely és forgalomvédelem: a Cloudflare technikai adatokat, például IP-címet és a kérés adatait kezeli. Az alkalmazott fiókban elérhető naplók és a Google-postafiók adatkezelési feltételeinek ellenőrzése folyamatban van.</li>
+        </ul>
       </section>
 
       <section>
@@ -69,8 +72,7 @@ export default function AdatkezelesPage() {
           <h2 className="font-display text-2xl font-semibold">Tárhely és nemzetközi adattovábbítás</h2>
           <p className="mt-4 text-muted-ink">
             A webhely tárhelyszolgáltatója a Cloudflare, Inc. (Egyesült Államok). A webhely kiszolgálásához
-            technikai adatokat, például IP-címet kezelhet. Az alkalmazandó adattovábbítási garanciák és a
-            tényleges megőrzési idők ellenőrzése folyamatban van.
+            technikai adatokat, például IP-címet kezelhet. Az Egyesült Államokba irányuló, a tanúsítás hatálya alá eső adattovábbításnál a Cloudflare az EU–USA adatvédelmi keretre támaszkodik. Más alkalmazandó esetekben a Cloudflare adatfeldolgozási kiegészítésében meghatározott szerződéses garanciák irányadók. <a className="underline" href="https://www.cloudflare.com/privacypolicy/">Cloudflare adatvédelmi tájékoztató</a>
           </p>
         </section>
       )}
@@ -92,18 +94,18 @@ export default function AdatkezelesPage() {
 
       <section id="sutik">
           <h2 className="font-display text-2xl font-semibold">Sütik, hozzájárulás és hirdetési mérés</h2>
-          <p className="mt-4 text-muted-ink">
-            A sütibeállításoknál bármikor elfogadhatja, elutasíthatja vagy módosíthatja a hirdetési mérésre vonatkozó választását. A beállításokat a láblécből is megnyithatja. A telefonos kapcsolatfelvételhez nincs szükség hozzájárulásra.
-          </p>
-          <p className="mt-3 text-muted-ink">
-            Az lfs_consent_v2 nevű, saját beállítási süti kizárólag az elfogadást vagy elutasítást jegyzi meg 180 napig. A működéshez szükséges beállítási adatot nem használjuk látogatói azonosításra.
-          </p>
-          <p className="mt-3 text-muted-ink">
-            A Google Ads-mérés és a híváskövetés jelenleg ki van kapcsolva. Éles bekötés esetén a Google Ads konverziómérési címke csak hozzájárulás után töltődik be. A telefonos gomb megnyomása és a tényleges bejövő hívás külön esemény. Hirdetési személyre szabást nem kérünk.
-          </p>
-          <p className="mt-3 text-muted-ink">
-            A mérés bekapcsolása előtt itt adjuk meg a tényleges mérési sütiket és időtartamukat, a címzetteket, a megőrzési időket és az esetleges EGT-n kívüli továbbítás jogalapját és garanciáit.
-          </p>
+          {isTrackingConfigured ? (
+            <p className="mt-4 text-muted-ink">
+              A Google Ads hívásméréshez hozzájárulás szükséges a GDPR 6. cikk (1) bekezdés a) pontja szerint.
+              A mérési címke az elfogadás után töltődik be. A választást az lfs_consent_v3 süti 180 napig tárolja.
+              A választás a láblécben módosítható és visszavonható.
+            </p>
+          ) : (
+            <p className="mt-4 text-muted-ink">
+              A hirdetési és analitikai mérés ki van kapcsolva. A weboldal jelenleg nem kér hozzájárulást hirdetési sütikhez.
+              A telefonhíváshoz nincs szükség sütire. A láblécből megnyithatja az aktuális sütibeállításokat. A korábbi lfs_consent_v2 beállítási sütit a weboldal már nem használja. Ha még megtalálható a böngészőben, az eredeti lejáratakor törlődik.
+            </p>
+          )}
         </section>
 
       <section>
@@ -111,7 +113,7 @@ export default function AdatkezelesPage() {
         <p className="mt-4 text-muted-ink">
           Kérheti személyes adatainak hozzáférését, helyesbítését, törlését, kezelésének korlátozását, és tiltakozhat az
           adatkezelés ellen. Hozzájáruláson alapuló kezelés esetén a hozzájárulását bármikor visszavonhatja, ez a korábbi
-          kezelés jogszerűségét nem érinti. Adathordozhatóság a GDPR 20. cikke szerint kérhető.
+          kezelés jogszerűségét nem érinti. Adathordozhatóság a GDPR 20. cikke szerint kérhető. A kérelem a fenti adatvédelmi e-mail-címen nyújtható be. Bírósági jogorvoslat is igénybe vehető.
         </p>
       </section>
 

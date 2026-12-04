@@ -9,7 +9,7 @@ import {
 export const metadata: Metadata = {
   alternates: { canonical: "/impresszum" },
   title: 'Impresszum',
-  description: 'A szolgáltató adatai. Tervezet, a közzététel előtt pótlandó.',
+  description: 'A Dugulás Most szolgáltatói, nyilvántartási és tárhelyadatai.',
 }
 
 const impresszumFields: (keyof CompanyDetails)[] = [
@@ -28,7 +28,7 @@ export default function ImpresszumPage() {
   const { company, service } = businessConfig
 
   return (
-    <LegalDraft title="Impresszum" fields={impresszumFields} showMissingSummary={false}>
+    <LegalDraft title="Impresszum" draft={false} fields={impresszumFields} showMissingSummary={false}>
       <section>
         <h2 className="font-display text-2xl font-bold">Szolgáltató</h2>
         <p className="mt-4 text-muted-ink">A szolgáltatást Dobos János e.v. neve alatt végzik és számlázzák.</p>
@@ -37,17 +37,17 @@ export default function ImpresszumPage() {
             { label: 'Szolgáltató neve', value: detailOr(company.legalName, labels.legalName) },
             { label: 'Vállalkozási forma', value: 'Egyéni vállalkozó' },
             {
-              label: 'Székhely vagy telephely, ezek hiányában lakcím',
+              label: 'Székhely',
               value: detailOr(company.seat, labels.seat),
             },
             { label: 'Telefonos elérhetőség', value: service.hoursText },
             { label: 'Kapcsolattartó e-mail', value: detailOr(company.contactEmail, labels.contactEmail) },
-            { label: 'Adószám (áfaalany esetén)', value: detailOr(company.taxNumber, labels.taxNumber) },
+            { label: 'Adószám', value: detailOr(company.taxNumber, labels.taxNumber) },
           ]}
         />
       </section>
       <section>
-        <h2 className="font-display text-2xl font-bold">Nyilvántartás (ha alkalmazandó)</h2>
+        <h2 className="font-display text-2xl font-bold">Nyilvántartás</h2>
         <LegalDetailList
           items={[
             { label: 'Nyilvántartó hatóság', value: detailOr(company.registryAuthority, labels.registryAuthority) },
@@ -66,9 +66,11 @@ export default function ImpresszumPage() {
         />
       </section>
       <section>
-        <h2 className="font-display text-2xl font-bold">Hatóság, engedély és szakmai szabályok</h2>
+        <h2 className="font-display text-2xl font-bold">Ügyfélszolgálat és panaszkezelés</h2>
         <p className="mt-4 text-muted-ink">
-Engedélyköteles tevékenység esetén közzé kell tenni az engedélyező hatóság nevét és elérhetőségét, valamint az engedély számát. Szabályozott szakma esetén az alkalmazandó adatok közé tartozik a szakmai érdekképviseleti szerv neve, a természetes személy szolgáltató képesítése és a tagállam, ahol megszerezte, valamint a letelepedés szerinti szakmai szabályokra és az elérésük módjára való hivatkozás.
+          Panaszt a fenti üzleti e-mail-címen vagy postai úton a szolgáltató székhelyére küldhet.
+          Fogyasztói jogvita esetén az egyeztetést követően az illetékes békéltető testülethez fordulhat.
+          <a className="ml-1 underline" href="https://nkfh.gov.hu/">A Nemzeti Kereskedelmi és Fogyasztóvédelmi Hatóság tájékoztatói</a>
         </p>
       </section>
     </LegalDraft>

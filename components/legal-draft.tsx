@@ -25,11 +25,13 @@ export function LegalDetailList({ items }: { items: LegalDetailItem[] }) {
 export function LegalDraft({
   title,
   children,
+  draft = true,
   fields,
   showMissingSummary = true,
 }: {
   title: string
   children: React.ReactNode
+  draft?: boolean
   fields?: (keyof CompanyDetails)[]
   showMissingSummary?: boolean
 }) {
@@ -39,9 +41,9 @@ export function LegalDraft({
 
   return (
     <article className="mx-auto w-full max-w-[760px] px-5 py-14 md:px-8 md:py-20">
-      <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-ink">Jogi tervezet</p>
+      {draft && <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-ink">Jogi tervezet</p>}
       <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight md:text-5xl">{title}</h1>
-      <div role="note" className="mt-8 border-l-4 border-ink bg-line/40 p-5 text-sm leading-relaxed">
+      {draft && <div role="note" className="mt-8 border-l-4 border-ink bg-line/40 p-5 text-sm leading-relaxed">
         <p className="font-semibold">Ez tervezet, nem végleges jogi szöveg.</p>
         {showMissingSummary &&
           (missingLabels.length > 0 ? (
@@ -56,7 +58,7 @@ export function LegalDraft({
           ) : (
             <p className="mt-2">Minden szolgáltatói adat kitöltve. A szöveget jogi szakemberrel is át kell nézetni.</p>
           ))}
-      </div>
+      </div>}
       <div className="mt-10 space-y-10 leading-relaxed">{children}</div>
     </article>
   )

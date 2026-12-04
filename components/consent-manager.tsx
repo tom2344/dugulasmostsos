@@ -1,11 +1,10 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { businessConfig } from '@/lib/config/business'
 import { isTrackingConfigured } from '@/lib/config/tracking'
 import { grantTracking, readConsentCookie, withdrawTracking, writeConsentCookie, type ConsentState } from '@/lib/tracking/google'
 
-const trackingAvailable = isTrackingConfigured && !businessConfig.previewMode
+const trackingAvailable = isTrackingConfigured
 const action = 'min-h-11 rounded-md border border-line px-3 py-2 text-sm font-semibold hover:bg-mint/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
 
 export function ConsentManager() {
@@ -20,9 +19,10 @@ export function ConsentManager() {
   }
 
   useEffect(() => {
+    if (!trackingAvailable) return
     const saved = readConsentCookie()
     if (saved === 'granted') startTracking()
-    if (saved === 'unknown' && (trackingAvailable || businessConfig.previewMode)) setOpen(true)
+    if (saved === 'unknown') setOpen(true)
   }, [])
 
   function showSettings() {
@@ -56,8 +56,8 @@ export function ConsentManager() {
       {open && (
         <section id="suti-beallitasok" aria-labelledby="suti-cim" className="fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-40 mx-auto max-h-[60dvh] max-w-xl overflow-y-auto rounded-lg border border-line bg-canvas p-4 text-ink shadow-lg md:bottom-5" onKeyDown={(event) => { if (event.key === 'Escape') closePanel() }}>
           <h2 id="suti-cim" ref={heading} tabIndex={-1} className="text-base font-bold">Sütik és hirdetési mérés</h2>
+          {trackingAvailable ? <>
           <p className="mt-1 text-sm">A hirdetések eredményességének méréséhez az Ön engedélyét kérjük. A telefonos kapcsolatfelvétel minden beállítással működik. <a className="underline" href="/adatkezeles#sutik">Részletek a sütikről</a></p>
-          {businessConfig.previewMode && <p className="mt-1 text-sm">Bemutató mód. A választás kipróbálható, a hirdetési mérés ki van kapcsolva.</p>}
           {custom && (
             <div className="mt-3 border-t border-line pt-3 text-sm">
               <p>A szükséges beállítási süti megjegyzi a választását.</p>
@@ -70,6 +70,12 @@ export function ConsentManager() {
             <button type="button" className={action} onClick={() => save('denied')}>Elutasítom</button>
             <button type="button" className={action} aria-expanded={custom} onClick={() => setCustom(!custom)}>Testreszabás</button>
           </div>
+          </> : (
+            <>
+              <p className="mt-2 text-sm">A hirdetési és analitikai mérés jelenleg ki van kapcsolva. <a className="underline" href="/adatkezeles#sutik">Részletek a sütikről</a></p>
+              <button type="button" className={action + ' mt-3'} onClick={closePanel}>Bezárás</button>
+            </>
+          )}
         </section>
       )}
     </>

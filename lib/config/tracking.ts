@@ -12,7 +12,7 @@ export const trackingConfig: {
   googleAdsId: string
   callConversion: { enabled: boolean; label: string; delivery: 'google-tag' | 'gtm' }
 } = {
-  consentCookieName: 'lfs_consent_v2',
+  consentCookieName: 'lfs_consent_v3',
   googleAdsId: 'AW-18611915127',
   callConversion: { enabled: false, label: 't_p-CLPNgsUdEPeS7apF', delivery: 'google-tag' },
 }
