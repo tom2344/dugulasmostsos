@@ -30,6 +30,14 @@ A meghatalmazott vezeti be a törlési rendet a postafiókban és a telefonon. A
 2. Ügynökség: a forráskód kezelése és a statikus telepítés önmagában nem igazol ügyféladat-hozzáférést. Az Ads- és Cloudflare-jogosultságokat a fiókban ellenőrizni kell. Az ügynökség aggregált kimutatást kapjon. Ha az ügyfél utasítására személyes adatot érhet el vagy kezelhet, az adatkezelés kezdete előtt rögzítendő a szerződés tárgya, időtartama, célja, adatkategóriái, az utasítások, titoktartás, hozzáférés, alvállalkozók, incidensjelzés, érintetti segítség, törlés és audit a GDPR 28. cikke szerint.
 3. A Google Ads webes hívásmérés ki van kapcsolva. A 60 másodperces konverzió a Google Ads fiókbeállítása. Jóváhagyás után ellenőrizendő a Google-termék adott funkciójára irányadó feltétel, címzettek, sütik, hívásadatok, megőrzés és adattovábbítás, továbbá a Tag Assistant, a tényleges számcsere és próbahívás. A Google hívásriportja egyes esetekben hívószámot is mutathat. Az elszámoláshoz csak aggregált adat adható át, a tényleges lefedettséget mérni kell.
 
+## Fiókellenőrzés – 2026. december 4.
+
+- Cloudflare: egy aktív, közvetlen Super Admin látható, az ügyfél üzleti Google-azonosítója. A kétlépcsős azonosítás jelzése aktív. Név szerinti ügynökségi Cloudflare-tag nem látható. A tagsági lista nem azonosítja, hogy ténylegesen ki használhatja az adminmunkamenetet.
+- Google Ads: a 373-230-1980 fiók közvetlen felhasználói listáján egy adminisztrátor van, az ügyfél fogyasztói Google-fiókja. A Kezelők lapon a Kiszely Marketing 606-237-9407 összekapcsolt kezelő, tulajdonosi jog nélkül. A kezelőfiók belső felhasználói táblázata és a riporthozzáférés részletessége ebből a nézetből nem igazolható. A kezelői kapcsolat nem aggregált-riportokra szorított jogosultság.
+- Rackhost: az Emailek oldalon nincs e-mail-csomag. A nyilvános DNS-ben nem találtam MX rekordot. Az info@ cím még nem fogad levelet. A Google-fiók maradjon meg Ads-belépéshez. Új ügyféllevelezéshez külön, DPA-val használható postafiók szükséges, ha a szolgáltató a vállalkozás nevében dolgozza fel a leveleket.
+- Költségmentes jelölt a Zoho Mail EU Free saját domainnel. A konkrét regisztrációban ellenőrizni kell, hogy az ingyenes csomag elérhető, és a DPA a választott szolgáltatásra és ügyfélre kiterjed. Az EU-fiók és a DPA elfogadása után a Cloudflare DNS-ben a szolgáltató által megadott rekordokkal állítható be. Nem lesz Gmail-továbbítás.
+- [Dávid megőrzési útmutatója](docs/adatmegorzesi-utmutato.md) és [adatfeldolgozási melléklet tervezete](docs/adatfeldolgozasi-melleklet-tervezet.md). Az audit során nem változott jogosultság, fiók vagy DNS.
+
 ## Hivatalos források
 
 - [NAV EVNY](https://evny.nav.gov.hu/portal/)
