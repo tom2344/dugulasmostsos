@@ -1,6 +1,6 @@
 # Adatfeldolgozási melléklet – Dugulás Most
 
-**Elfogadásra előkészítve.** A szerződő felek írásban vagy elektronikus úton dokumentálják az elfogadást. Ez a fájl önmagában nem keletkeztet szerződést.
+**Elfogadás rögzítve.** Az elfogadott szöveg hivatkozása: a jelen fájl cf5dd45 verziója. A megrendelő közlése szerint az ügynökség és Dobos János e.v. meghatalmazottja ezt a mellékletet fogadta el elektronikus úton. A képernyőkép a mellékletre hivatkozó kérést és az „Elfogadom” választ igazolja. A csatolmány szövege és a küldés naptári dátuma a kivágáson nem látható. Az eredeti üzenetváltás és a megküldött csatolmány a felek szerződéses iratai között őrzendő. A képernyőkép nem kerül a weboldalra vagy a forráskód-tárolóba.
 
 ## Hatály és felek
 
@@ -22,6 +22,6 @@ Adatkezelő: Dobos János e.v. Adatfeldolgozó: a Kiszely Marketing szolgáltat�
 5. A szolgáltatás végén az adatkezelő választása szerint visszaadja vagy törli az adatokat és másolataikat, kivéve a jogszabályon alapuló kötelező megőrzést. Hozzáféréseit meg kell szüntetni.
 6. Az adatfeldolgozó rendelkezésre bocsátja a megfelelés igazolásához szükséges információkat, és lehetővé teszi az adatkezelő vagy megbízottja ellenőrzését.
 
-Elfogadás előtt csatolandó a tényleges hozzáférési lista, az al-adatfeldolgozók vagy közvetlenül szerződött szolgáltatók besorolása, a biztonsági intézkedések, az adattovábbítási garanciák és az incidens-kapcsolattartók. Az adatkezelő továbbra is meghatározza az adatkezelés célját és eszközeit, jóváhagyja a hozzáféréseket és kezeli az érintetti kérelmeket.
+A szerződéses iratokhoz csatolandó a tényleges hozzáférési lista, az al-adatfeldolgozók vagy közvetlenül szerződött szolgáltatók besorolása, a biztonsági intézkedések, az adattovábbítási garanciák és az incidens-kapcsolattartók. Az adatkezelő továbbra is meghatározza az adatkezelés célját és eszközeit, jóváhagyja a hozzáféréseket és kezeli az érintetti kérelmeket.
 
 [GDPR, 28. cikk](https://eur-lex.europa.eu/eli/reg/2016/679/oj)

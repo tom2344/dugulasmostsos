@@ -66,7 +66,7 @@ export default function AdatkezelesPage() {
           küldhet a vállalkozás fent megadott székhelyére. Kérjük, e-mailben ne küldjön igazolványmásolatot
           vagy bankkártyaadatot. <a className="underline" href="https://policies.google.com/privacy?hl=hu">A Google adatvédelmi irányelvei</a>
         </p>
-        <p className="mt-4 text-muted-ink">A weboldalt és a hirdetéseket kezelő közreműködő riportolásra összesített statisztikát használ. A webes hívásmérés jelenleg inaktív. A weboldal nem küld részére ügyfélmegkeresést vagy hívószámot.</p>
+        <p className="mt-4 text-muted-ink">A weboldalt és a hirdetéseket kezelő közreműködő riportolásra összesített statisztikát használ. A weboldal nem küld részére ügyfélmegkeresést vagy hívószámot.</p>
       </section>
 
       <section>
@@ -102,11 +102,13 @@ export default function AdatkezelesPage() {
       <section id="sutik">
           <h2 className="font-display text-2xl font-semibold">Sütik, hozzájárulás és hirdetési mérés</h2>
           {isTrackingConfigured ? (
-            <p className="mt-4 text-muted-ink">
-              A Google Ads hívásméréshez hozzájárulás szükséges a GDPR 6. cikk (1) bekezdés a) pontja szerint.
-              A mérési címke az elfogadás után töltődik be. A választást az lfs_consent_v3 süti 180 napig tárolja.
-              A választás a láblécben módosítható és visszavonható.
-            </p>
+            <div className="mt-4 space-y-3 text-muted-ink">
+              <p>A végleges webcímen a Google Ads webes hívásmérés csak az Ön hozzájárulásával indul (GDPR 6. cikk (1) bekezdés a) pont). A Google címkéje elfogadás után töltődik be. Hirdetésből érkezve a Google továbbítószáma jelenhet meg, amely a vállalkozás számához kapcsolja a hívást. Elutasításkor és a hozzájárulás visszavonása után a vállalkozás saját száma hívható.</p>
+              <p>A méréshez a Google kezelheti az IP-címet, böngésző- és hirdetési azonosítókat, valamint a továbbított hívás kezdési idejét, időtartamát, fogadási állapotát és ahol elérhető, a hívó számát. A telefonos gomb megnyomását önmagában nem számoljuk be hívásként. Hangfelvétel és leirat nem készül. A közreműködő ügynökség riportolásra csak összesített adatot használ.</p>
+              <p>A hozzájárulási választást az lfs_consent_v3 saját süti 180 napig tárolja. A Google a hirdetés és a hívás összekapcsolásához mérési sütiket és hasonló azonosítókat használhat. A sütik élettartama típustól függ, az aktuális időtartamokat a <a className="underline" href="https://business.safety.google/adscookies/">Google hirdetési sütitáblázata</a> ismerteti. A hívásadatokat a vállalkozás a mérés ellenőrzéséhez és az elszámolás rendezéséhez szükséges ideig használja. Egyedi hívásadatot nem exportál, a Google saját tárolására a Google szabályai vonatkoznak.</p>
+              <p>A mérés címzettje az EGT-ben a Google Ireland Limited. A Google Ads szolgáltatásra a <a className="underline" href="https://business.safety.google/adsservices/">Google adatvédelmi feltételei</a> irányadók. EGT-n kívüli továbbítás esetén a Google az alkalmazandó megfelelőségi határozatra, ideértve a tanúsítás hatálya alá eső EU–USA adatvédelmi keretet, vagy megfelelő szerződéses garanciákra támaszkodhat. A garanciákról a <a className="underline" href="https://policies.google.com/privacy/frameworks?hl=hu">Google adattovábbítási tájékoztatója</a> ad tájékoztatást.</p>
+              <p>A választás a lábléc Sütibeállítások gombjával bármikor módosítható és visszavonható. A méréshez nem kapcsolunk be Google Analytics-követést vagy hirdetési személyre szabást.</p>
+            </div>
           ) : (
             <p className="mt-4 text-muted-ink">
               A hirdetési és analitikai mérés ki van kapcsolva. A weboldal jelenleg nem kér hozzájárulást hirdetési sütikhez.

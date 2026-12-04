@@ -2,9 +2,7 @@ import { isValidE164 } from '@/lib/phone'
 import { businessConfig } from './business'
 
 export const callTrackingOrigins: readonly string[] = [
-  'https://dugulasmostsos.pages.dev',
   'https://dugulasmostsos.hu',
-  'https://www.dugulasmostsos.hu',
 ]
 
 export const trackingConfig: {
@@ -14,7 +12,7 @@ export const trackingConfig: {
 } = {
   consentCookieName: 'lfs_consent_v3',
   googleAdsId: 'AW-18611915127',
-  callConversion: { enabled: false, label: 't_p-CLPNgsUdEPeS7apF', delivery: 'google-tag' },
+  callConversion: { enabled: true, label: 't_p-CLPNgsUdEPeS7apF', delivery: 'google-tag' },
 }
 
 export const isTrackingConfigured =

@@ -1,13 +1,14 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { isTrackingConfigured } from '@/lib/config/tracking'
+import { callTrackingOrigins, isTrackingConfigured } from '@/lib/config/tracking'
 import { grantTracking, readConsentCookie, withdrawTracking, writeConsentCookie, type ConsentState } from '@/lib/tracking/google'
 
 const trackingAvailable = isTrackingConfigured
 const action = 'min-h-11 rounded-md border border-line px-3 py-2 text-sm font-semibold hover:bg-mint/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
 
 export function ConsentManager() {
+  const [availableHere, setAvailableHere] = useState(false)
   const [open, setOpen] = useState(false)
   const [custom, setCustom] = useState(false)
   const [ads, setAds] = useState(false)
@@ -19,7 +20,8 @@ export function ConsentManager() {
   }
 
   useEffect(() => {
-    if (!trackingAvailable) return
+    if (!trackingAvailable || !callTrackingOrigins.includes(window.location.origin)) return
+    setAvailableHere(true)
     const saved = readConsentCookie()
     if (saved === 'granted') startTracking()
     if (saved === 'unknown') setOpen(true)
@@ -42,7 +44,7 @@ export function ConsentManager() {
     const wasGranted = readConsentCookie() === 'granted'
     writeConsentCookie(choice)
     if (choice === 'granted') startTracking()
-    else if (trackingAvailable && wasGranted) {
+    else if (availableHere && wasGranted) {
       withdrawTracking()
       window.location.reload()
       return
@@ -56,8 +58,8 @@ export function ConsentManager() {
       {open && (
         <section id="suti-beallitasok" aria-labelledby="suti-cim" className="fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-40 mx-auto max-h-[60dvh] max-w-xl overflow-y-auto rounded-lg border border-line bg-canvas p-4 text-ink shadow-lg md:bottom-5" onKeyDown={(event) => { if (event.key === 'Escape') closePanel() }}>
           <h2 id="suti-cim" ref={heading} tabIndex={-1} className="text-base font-bold">Sütik és hirdetési mérés</h2>
-          {trackingAvailable ? <>
-          <p className="mt-1 text-sm">A hirdetések eredményességének méréséhez az Ön engedélyét kérjük. A telefonos kapcsolatfelvétel minden beállítással működik. <a className="underline" href="/adatkezeles#sutik">Részletek a sütikről</a></p>
+          {availableHere ? <>
+          <p className="mt-1 text-sm">Az Ön engedélyével a Google Ads méri a hirdetésből érkezett telefonhívásokat. A telefonos kapcsolatfelvétel minden beállítással működik. <a className="underline" href="/adatkezeles#sutik">Részletek a sütikről</a></p>
           {custom && (
             <div className="mt-3 border-t border-line pt-3 text-sm">
               <p>A szükséges beállítási süti megjegyzi a választását.</p>

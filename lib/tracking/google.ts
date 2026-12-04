@@ -132,4 +132,10 @@ export function withdrawTracking(): void {
   grantRequest = null
   void mutate(PHONE_ROUTING_KEY, null, { revalidate: false })
   window.gtag?.('consent', 'update', deniedConsent)
+  for (const cookie of document.cookie.split(';')) {
+    const name = cookie.split('=', 1)[0].trim()
+    if (!/^_gcl_[a-z0-9_]+$/i.test(name)) continue
+    document.cookie = name + '=; Path=/; Max-Age=0; Secure'
+    document.cookie = name + '=; Path=/; Max-Age=0; Secure; Domain=' + window.location.hostname
+  }
 }
