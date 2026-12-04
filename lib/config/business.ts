@@ -49,7 +49,7 @@ const hosting = process.env.CF_PAGES === '1'
 export const businessConfig: BusinessConfig = {
   previewMode: true,
   brandName: 'Dugulás Most',
-  siteUrl: 'https://dugulasmostsos.hu',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_ORIGIN ?? 'https://dugulasmostsos.hu',
   fallbackPhoneE164: '+36303722894',
   company: {
     legalName: 'Dobos János e.v.',

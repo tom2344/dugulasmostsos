@@ -1,6 +1,6 @@
 import { mutate } from 'swr'
 import { businessConfig } from '@/lib/config/business'
-import { isTrackingConfigured, trackingConfig } from '@/lib/config/tracking'
+import { callTrackingOrigins, isTrackingConfigured, trackingConfig } from '@/lib/config/tracking'
 import { normalizeE164 } from '@/lib/phone'
 
 export type ConsentState = 'unknown' | 'granted' | 'denied'
@@ -118,7 +118,7 @@ async function performGrant(): Promise<void> {
 
 export function grantTracking(): Promise<void> {
   if (!isTrackingConfigured ||
-      !['https://dugulasmostsos.hu', 'https://www.dugulasmostsos.hu'].includes(window.location.origin) ||
+      !callTrackingOrigins.includes(window.location.origin) ||
       readConsentCookie() !== 'granted') return Promise.resolve()
 
   grantRequest ??= performGrant().catch(() => {
