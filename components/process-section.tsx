@@ -5,7 +5,7 @@ const steps = [
   },
   {
     title: 'Elérhetőség és díjak egyeztetése',
-    text: 'Akár 2 órán belüli kiszállás is lehetséges. Telefonon egyeztetjük a várható érkezést, a végösszeget és az esetleges felárakat.',
+    text: 'Telefonon egyeztetjük a várható érkezést, a kiszállási díjat és a szolgáltatás várható árát. A végösszeget a munka megkezdése előtt egyeztetjük.',
   },
   {
     title: 'Jóváhagyott munka',

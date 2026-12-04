@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     url: '/',
     title: 'Duguláselhárítás | Dugulás Most',
     siteName: businessConfig.brandName,
-    description: 'Gyors és precíz duguláselhárítás. Nézze meg az induló árakat, és egyeztessen telefonon a kiszállásról.',
+    description: 'Duguláselhárítás hét településen, telefonos egyeztetéssel. Nézze meg az induló árakat.',
     images: [{ url: '/images/chrome-drain.webp', alt: 'Króm lefolyórács' }],
   },
 }
