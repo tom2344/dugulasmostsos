@@ -6,14 +6,14 @@ import { businessConfig, companyFieldLabels as labels } from '@/lib/config/busin
 export const metadata: Metadata = {
   alternates: { canonical: "/adatkezeles" },
   title: 'Adatkezelés',
-  description: 'Tájékoztató a személyes adatok kezeléséről. Tervezet, a közzététel előtt pótlandó.',
+  description: 'A Dugulás Most adatkezelési tájékoztatója a kapcsolatfelvételről, szolgáltatásról és a weboldal használatáról.',
 }
 
 export default function AdatkezelesPage() {
   const { company } = businessConfig
 
   return (
-    <LegalDraft title="Adatkezelési tájékoztató" showMissingSummary={false}>
+    <LegalDraft title="Adatkezelési tájékoztató" draft={false}>
       <section>
         <h2 className="font-display text-2xl font-semibold">Szolgáltató és adatkezelői szerep</h2>
           <p className="mt-3 text-muted-ink">
@@ -43,7 +43,7 @@ export default function AdatkezelesPage() {
         <h2 className="font-display text-2xl font-semibold">Célok és jogalapok</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-ink">
           <li>
-            Telefonos egyeztetés, kiszállás és várható díj egyeztetése: GDPR 6. cikk (1) bekezdés b) pont, a szerződéskötést megelőző lépések.
+            A kért árajánlat és kiszállás egyeztetése, valamint a megrendelt munka teljesítése: GDPR 6. cikk (1) bekezdés b) pont. A visszahíváshoz elérhetőség, a kiszálláshoz cím szükséges.
           </li>
           <li>
             Számlázás, adóügyi iratmegőrzés és a fogyasztói panaszok kezelése: jogi kötelezettség, GDPR 6. cikk (1) bekezdés c) pont.
@@ -55,10 +55,10 @@ export default function AdatkezelesPage() {
       <section>
         <h2 className="font-display text-2xl font-semibold">Címzettek és megőrzési idő</h2>
         <ul className="mt-4 list-disc space-y-3 pl-5 text-muted-ink">
-          <li>Ügyfélszolgálat: a vállalkozás meghatalmazottja kezeli a megkereséseket. E-mailes megkeresés esetén az üzenetet a Google Gmail továbbítja és tárolja. A fogyasztói Gmailre a Google saját feltételei és adatvédelmi irányelvei vonatkoznak. A megkeresések és a híváslista megőrzésének tervezett határa az ügy lezárása és a szükséges visszahívás befejezése. Panasz, jogvita vagy jogszabályi iratmegőrzés esetén csak az adott ügyhöz szükséges adatok maradnak meg a rájuk vonatkozó határidőig. A törlési rend bevezetése folyamatban van.</li>
+          <li>Ügyfélszolgálat: a vállalkozás meghatalmazottja kezeli a megkereséseket. E-mailes megkeresés esetén az üzenetet a Google Gmail továbbítja és tárolja. A fogyasztói Gmailre a Google saját feltételei és adatvédelmi irányelvei vonatkoznak. A megkeresések és a híváslista megőrzésének határa az ügy lezárása és a szükséges visszahívás befejezése. Panasz, jogvita vagy jogszabályi iratmegőrzés esetén csak az adott ügyhöz szükséges adatok maradnak meg a rájuk vonatkozó határidőig.</li>
           <li>Számlázás: az alkalmazandó adójogszabály szerinti időtartamig. Az adóügyi iratok megőrzését főszabályként az adómegállapításhoz való jog elévülése határozza meg a 2017. évi CL. törvény 78. § (3) bekezdése szerint. Jogszabály alapján a NAV számlaadatokat kaphat.</li>
           <li>Fogyasztói panasz: a panasz vagy jegyzőkönyv és az érdemi válasz másolatának megőrzési ideje három év. Az ellenőrző hatóság kérésére ezeket be kell mutatni.</li>
-          <li>Tárhely és forgalomvédelem: a Cloudflare technikai adatokat, például IP-címet és a kérés adatait kezeli. Az üzemeltetési hozzáférések és a levelezőszolgáltatás szerződéses feltételeinek ellenőrzése folyamatban van.</li>
+          <li>Tárhely és forgalomvédelem: a Cloudflare technikai adatokat, például IP-címet és a kérés adatait kezeli. A technikai adatok megőrzését az oldal kiszolgálásához és védelméhez szükséges idő, valamint a szolgáltatói törlési rend határozza meg.</li>
         </ul>
         <p className="mt-4 text-muted-ink">
           Az e-mailes kapcsolatfelvételhez csak a megkeresés megválaszolásához szükséges adatokat adja meg.
@@ -66,7 +66,7 @@ export default function AdatkezelesPage() {
           küldhet a vállalkozás fent megadott székhelyére. Kérjük, e-mailben ne küldjön igazolványmásolatot
           vagy bankkártyaadatot. <a className="underline" href="https://policies.google.com/privacy?hl=hu">A Google adatvédelmi irányelvei</a>
         </p>
-        <p className="mt-4 text-muted-ink">A weboldalt és a hirdetéseket kezelő közreműködő riportolásra összesített statisztikát használ. A weboldal nem küld részére ügyfélmegkeresést vagy hívószámot.</p>
+        <p className="mt-4 text-muted-ink">A weboldalt és a hirdetéseket kezelő közreműködő riportolásra összesített statisztikát használ. A webes hívásmérés jelenleg inaktív. A weboldal nem küld részére ügyfélmegkeresést vagy hívószámot.</p>
       </section>
 
       <section>
@@ -120,7 +120,7 @@ export default function AdatkezelesPage() {
         <p className="mt-4 text-muted-ink">
           Kérheti személyes adatainak hozzáférését, helyesbítését, törlését, kezelésének korlátozását, és tiltakozhat az
           adatkezelés ellen. Hozzájáruláson alapuló kezelés esetén a hozzájárulását bármikor visszavonhatja, ez a korábbi
-          kezelés jogszerűségét nem érinti. Adathordozhatóság a GDPR 20. cikke szerint kérhető. A kérelem a fenti adatvédelmi e-mail-címen nyújtható be. Bírósági jogorvoslat is igénybe vehető.
+          kezelés jogszerűségét nem érinti. Adathordozhatóság a GDPR 20. cikke szerint kérhető. A kérelem a fenti adatvédelmi e-mail-címen nyújtható be. A kérelemre főszabály szerint egy hónapon belül válaszolunk. Bírósági jogorvoslat is igénybe vehető.
         </p>
       </section>
 

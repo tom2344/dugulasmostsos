@@ -32,11 +32,13 @@ A meghatalmazott vezeti be a törlési rendet a postafiókban és a telefonon. A
 
 ## Fiókellenőrzés – 2026. december 4.
 
+Dávid jóváhagyta a megőrzési eljárást. A vállalkozás Gmail-fiókjában négy, kézi ügykezelési címke létrejött. A globális továbbítási beállításban nincs felvett cím, a POP letiltott. Üzenetek megnyitása, átcímkézése vagy törlése és telefonbeállítás nem történt. A jelenlegi, hirdetési címke nélküli webhely adatkezelési tájékoztatója véglegesíthető. Az MCC által technikailag elérhető személyes mérési adatok miatt a hívásmérés csak a GDPR 28. cikk szerinti melléklet írásbeli vagy elektronikus elfogadása és a jogosultsági hatály rögzítése után kapcsolható be.
+
 - Cloudflare: egy aktív, közvetlen Super Admin látható, az ügyfél üzleti Google-azonosítója. A kétlépcsős azonosítás jelzése aktív. Név szerinti ügynökségi Cloudflare-tag nem látható. A tagsági lista nem azonosítja, hogy ténylegesen ki használhatja az adminmunkamenetet.
 - Google Ads: a 373-230-1980 fiók közvetlen felhasználói listáján egy adminisztrátor van, az ügyfél fogyasztói Google-fiókja. A Kezelők lapon a Kiszely Marketing 606-237-9407 összekapcsolt kezelő, tulajdonosi jog nélkül. A kezelőfiók belső felhasználói táblázata és a riporthozzáférés részletessége ebből a nézetből nem igazolható. A kezelői kapcsolat nem aggregált-riportokra szorított jogosultság.
 - Rackhost: az Emailek oldalon nincs e-mail-csomag. A nyilvános DNS-ben nem találtam MX rekordot. Az info@ cím még nem fogad levelet. A Google-fiók maradjon meg Ads-belépéshez. A Gmail-cím a megerősített üzleti és adatvédelmi kapcsolattartási cím.
 - Ügyféldöntés: a Gmail-cím megmarad, új postafiók, előfizetés és levelezési DNS-módosítás nélkül. Általános kérdések és visszahívás egyeztetése e-mailben, részletes munkainformáció telefonon, iratküldés és érintetti kérelmek szükség szerint postán is. Fogadott többletadatot ne továbbítsanak, ne használják más célra, és a lezárási rend szerint kezeljék.
-- [Dávid megőrzési útmutatója](docs/adatmegorzesi-utmutato.md) és [adatfeldolgozási melléklet tervezete](docs/adatfeldolgozasi-melleklet-tervezet.md). Az audit során nem változott jogosultság, fiók vagy DNS.
+- [Dávid megőrzési útmutatója](docs/adatmegorzesi-utmutato.md) és [adatfeldolgozási melléklet tervezete](docs/adatfeldolgozasi-melleklet-tervezet.md). A jogosultságok és a DNS változatlanok.
 
 ## Hivatalos források
 

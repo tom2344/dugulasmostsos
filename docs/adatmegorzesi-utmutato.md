@@ -1,6 +1,6 @@
 # Ügyféladatok megőrzése és törlése – Dugulás Most
 
-**Felelős:** Dávid, Dobos János e.v. meghatalmazottjaként. Ez a bevezetésre előkészített eljárás a postafiókra, az üzleti telefonra, a számlákra és a fogyasztói panaszokra vonatkozik. A már meglévő üzleti iratok külön jóváhagyásig maradnak a helyükön.
+**Felelős:** Dávid, Dobos János e.v. meghatalmazottjaként. Ez a jóváhagyott eljárás a postafiókra, az üzleti telefonra, a számlákra és a fogyasztói panaszokra vonatkozik. A már meglévő üzleti iratok külön jóváhagyásig maradnak a helyükön.
 
 | Mi van nálad? | Mikor zárd le? | Mi történik ezután? |
 |---|---|---|
@@ -11,6 +11,8 @@
 | Fogyasztói panasz és válasz | Az irat a törvényi hároméves megőrzés alá esik. | Őrizd meg a panaszt vagy a szóbeli panasz jegyzőkönyvét és az érdemi válasz másolatát. A határidő után töröld, kivéve, ha folyamatban lévő ügy vagy egyéb jogi kötelezettség indokolja a további tárolást. |
 
 A meglévő Gmail-címen fogadj általános kérdést és visszahívási kérést. Részletes helyszíni adatot telefonon is egyeztethetsz. Bankkártyaadatot vagy igazolványmásolatot ne kérj e-mailben, és ne továbbíts ügyféladatot az ügynökségnek. Az adatvédelmi kérelmek postán is benyújthatók a vállalkozás székhelyére.
+
+A Gmailben a négy jelölés már elérhető: Ügyfélszolgálat – folyamatban, Ügyfélszolgálat – lezárt, felülvizsgálandó, Megőrzendő – számlázás és Megőrzendő – fogyasztói panasz. A címkézés kézi, így egyetlen levél sem kerül automatikusan törlésre.
 
 Havonta nézd át a függő ügyeket, a postafiók törölt elemeit és a híváslistát. Ellenőrizd, hogy a levelező vagy a telefon szinkronizál-e másik eszközre. A törlést az elérhető példányokon végezd el. Ha a szolgáltató mentésében az adat átmenetileg tovább megvan, kövesd a szolgáltató dokumentált mentési és törlési rendjét.
 

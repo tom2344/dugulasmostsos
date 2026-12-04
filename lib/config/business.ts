@@ -54,7 +54,7 @@ const opens = '08:00'
 const closes = '20:00'
 
 export const businessConfig: BusinessConfig = {
-  previewMode: true,
+  previewMode: false,
   brandName: 'Dugulás Most',
   siteUrl: process.env.NEXT_PUBLIC_SITE_ORIGIN ?? 'https://dugulasmostsos.hu',
   fallbackPhoneE164: '+36303722894',
@@ -66,8 +66,8 @@ export const businessConfig: BusinessConfig = {
     registryAuthority: 'Nemzeti Adó- és Vámhivatal',
     contactEmail: 'dugulasmostsos@gmail.com',
     ...hosting,
-    dataRecipients: '',
-    retentionPeriod: '',
+    dataRecipients: 'Tárhely és forgalomvédelem: Cloudflare. E-mailes kapcsolattartás: Google Gmail. Jogszabályi esetben: az illetékes hatóság.',
+    retentionPeriod: 'Megkeresés és visszahívás lezárása, illetve számlázási, panaszkezelési és jogi cél esetén az irányadó határidő.',
   },
   service: {
     serviceAreas: getApprovedCities().map((city) => city.name),

@@ -1,5 +1,7 @@
 # Adatfeldolgozási melléklet – Dugulás Most
 
+**Elfogadásra előkészítve.** A szerződő felek írásban vagy elektronikus úton dokumentálják az elfogadást. Ez a fájl önmagában nem keletkeztet szerződést.
+
 ## Hatály és felek
 
 Adatkezelő: Dobos János e.v. Adatfeldolgozó: a Kiszely Marketing szolgáltatást nyújtó jogalany, amelynek hivatalos nevét, székhelyét és képviselőjét aláírás előtt a fő szerződésből kell átvenni. A melléklet akkor alkalmazandó, ha az ügynökség a vállalkozás nevében személyes adatot kezel. Az anonim összesítések önmagukban nem tartoznak e melléklet hatálya alá.
@@ -8,7 +10,7 @@ Adatkezelő: Dobos János e.v. Adatfeldolgozó: a Kiszely Marketing szolgáltat�
 |---|---|
 | Tárgy és időtartam | A Dugulás Most weboldalának és mérési integrációjának üzemeltetése a szerződés időtartama alatt. |
 | Cél, jelleg és műveletek | Hibakeresés, hozzáférés-kezelés és a jóváhagyott konverziómérés működésének ellenőrzése. Egyedi adat megtekintése kizárólag dokumentált esetben, a szükséges minimumra korlátozva. |
-| Érintettek és adatok | Webhelylátogatók és telefonálók. Technikai napló, IP-cím, mérési azonosító, hívás ideje, időtartama vagy állapota. Ha a Google jelentés jogosultsága hívószámot is láthatóvá tesz, azt személyes adatként kell kezelni, a hozzáférést korlátozni kell, és riportba vagy exportba nem kerülhet. Ügyféllevelekhez, számlákhoz és panaszokhoz ez a melléklet nem ad hozzáférést. |
+| Érintettek és adatok | Webhelylátogatók és telefonálók. Technikai napló, IP-cím, mérési azonosító, hívás ideje, időtartama vagy állapota. Ha a Google jelentés jogosultsága hívószámot is láthatóvá tesz, azt személyes adatként kell kezelni, a hozzáférést korlátozni kell, és riportba vagy exportba nem kerülhet. Az MCC-kapcsolat megmarad. A hozzáférés technikai lehetősége nem keletkeztet egyedi riportmegtekintési engedélyt. Az ügynökség rutinszerűen csak összesített riportot használ. Egyedi hívásadat ellenőrzésére az ügyfél kijelölt személye jogosult. Ügyféllevelekhez, számlákhoz és panaszokhoz ez a melléklet nem ad hozzáférést. |
 | Riportolás | Csak összesített statisztika. Egyedi híváslista, hívószám, hangfelvétel, leirat és egyedi ügyféladat nem adható át. |
 
 ## Kötelezettségek
@@ -20,6 +22,6 @@ Adatkezelő: Dobos János e.v. Adatfeldolgozó: a Kiszely Marketing szolgáltat�
 5. A szolgáltatás végén az adatkezelő választása szerint visszaadja vagy törli az adatokat és másolataikat, kivéve a jogszabályon alapuló kötelező megőrzést. Hozzáféréseit meg kell szüntetni.
 6. Az adatfeldolgozó rendelkezésre bocsátja a megfelelés igazolásához szükséges információkat, és lehetővé teszi az adatkezelő vagy megbízottja ellenőrzését.
 
-Aláírás előtt csatolandó a tényleges hozzáférési lista, az al-adatfeldolgozók vagy közvetlenül szerződött szolgáltatók besorolása, a biztonsági intézkedések, az adattovábbítási garanciák és az incidens-kapcsolattartók. Az adatkezelő továbbra is meghatározza az adatkezelés célját és eszközeit, jóváhagyja a hozzáféréseket és kezeli az érintetti kérelmeket.
+Elfogadás előtt csatolandó a tényleges hozzáférési lista, az al-adatfeldolgozók vagy közvetlenül szerződött szolgáltatók besorolása, a biztonsági intézkedések, az adattovábbítási garanciák és az incidens-kapcsolattartók. Az adatkezelő továbbra is meghatározza az adatkezelés célját és eszközeit, jóváhagyja a hozzáféréseket és kezeli az érintetti kérelmeket.
 
 [GDPR, 28. cikk](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
