@@ -8,7 +8,7 @@ import { assertLaunchReady } from '@/lib/config/launch'
 import './globals.css'
 
 const siteDescription =
-  'Duguláselhárítás hét településen. Nézze meg az induló árakat, és egyeztessen telefonon a kiszállásról mindennap 08:00 és 20:00 között.'
+  'Duguláselhárítás hét településen. Nézze meg az induló árakat. Kiszállásról a nap 24 órájában egyeztethet telefonon.'
 
 export const metadata: Metadata = {
   metadataBase: businessConfig.siteUrl ? new URL(businessConfig.siteUrl) : undefined,

@@ -22,9 +22,12 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
   if (!city) notFound()
 
   const isIndexable = !businessConfig.previewMode && businessConfig.siteUrl !== ''
+  const description = city.localIntro + ' ' + businessConfig.service.hoursText
+  const url = '/dugulaselharitas/' + city.slug
   return {
     title: `Duguláselhárítás – ${city.name}`,
-    description: city.localIntro,
+    description,
+    openGraph: { type: 'website', locale: 'hu_HU', siteName: businessConfig.brandName, title: 'Duguláselhárítás – ' + city.name, description, url },
     keywords: [`WC-dugulás ${city.name}`, `mosogatódugulás ${city.name}`, `eldugult lefolyó ${city.name}`],
     alternates: { canonical: `/dugulaselharitas/${city.slug}` },
     robots: { index: isIndexable, follow: isIndexable },

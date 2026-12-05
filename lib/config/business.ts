@@ -50,8 +50,8 @@ const hosting = process.env.CF_PAGES === '1'
     }
 
 // Keep previewMode true until the phone number, legal details, and confirmed service data are in place.
-const opens = '08:00'
-const closes = '20:00'
+const opens = '00:00'
+const closes = '23:59'
 
 export const businessConfig: BusinessConfig = {
   previewMode: false,
@@ -71,7 +71,7 @@ export const businessConfig: BusinessConfig = {
   },
   service: {
     serviceAreas: getApprovedCities().map((city) => city.name),
-    hoursText: `Telefonon mindennap ${opens} és ${closes} között érhet el minket.`,
+    hoursText: 'Telefonon a nap 24 órájában, hétvégén is elérhetők vagyunk.',
     opens,
     closes,
     priceNote: '',

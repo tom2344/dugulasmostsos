@@ -1,3 +1,4 @@
+import { businessConfig } from '@/lib/config/business'
 import { CallButton } from '@/components/call-button'
 
 export function FinalCta() {
@@ -9,7 +10,7 @@ export function FinalCta() {
             Mondja el, hol áll a víz.
           </h2>
           <p className="mt-4 text-lg text-ivory/85">
-            Telefonon egyeztetjük a helyszínt, a tünetet és a várható díjat.
+            {businessConfig.service.hoursText} Telefonon egyeztetjük a helyszínt és a várható díjat.
           </p>
         </div>
         <CallButton placement="final-cta" className="shrink-0" />
