@@ -7,7 +7,8 @@ export type ConsentState = 'unknown' | 'granted' | 'denied'
 export type PhoneRouting = { dialNumber: string; displayNumber: string }
 export const PHONE_ROUTING_KEY = 'phone-routing'
 const CONSENT_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 180
-const NUMBER_TIMEOUT_MS = 5000
+const TAG_LOAD_TIMEOUT_MS = 15000
+const NUMBER_TIMEOUT_MS = 10000
 const deniedConsent = {
   ad_storage: 'denied',
   ad_user_data: 'denied',
@@ -56,7 +57,7 @@ function loadGoogleTag(awId: string): Promise<void> {
       script.remove()
       reject(new Error('A Google-címke nem töltött be.'))
     }
-    const timer = window.setTimeout(fail, NUMBER_TIMEOUT_MS)
+    const timer = window.setTimeout(fail, TAG_LOAD_TIMEOUT_MS)
     script.onload = () => {
       window.clearTimeout(timer)
       resolve()
@@ -67,24 +68,32 @@ function loadGoogleTag(awId: string): Promise<void> {
 }
 
 function normalizeGoogleNumber(value: unknown): string | null {
-  if (typeof value !== 'string' || !/^\+?[\d\s()./-]+$/.test(value)) return null
-  const digits = value.replace(/\D/g, '')
-  if (value.startsWith('+')) return normalizeE164(value)
-  if (digits.startsWith('00')) return normalizeE164('+' + digits.slice(2))
-  if (/^06\d{8,9}$/.test(digits)) return normalizeE164('+36' + digits.slice(2))
-  return normalizeE164('+' + digits)
+  if (typeof value !== 'string') return null
+  const compact = value.trim().replace(/^tel:/i, '').trim().replace(/[\s()./\p{Pd}]/gu, '')
+  if (!/^\+?\d+$/.test(compact)) return null
+
+  if (compact.startsWith('+')) return normalizeE164(compact)
+  if (compact.startsWith('00')) return normalizeE164('+' + compact.slice(2))
+  if (/^06[1-9]\d{7,8}$/.test(compact)) return normalizeE164('+36' + compact.slice(2))
+  if (/^36[1-9]\d{7,8}$/.test(compact)) return normalizeE164('+' + compact)
+
+  // A Hungarian national number without a trunk or country prefix.
+  if (/^[1-9]\d{7,8}$/.test(compact)) return normalizeE164('+36' + compact)
+  return null
 }
 
 function createPhoneConversionCallback(generation: number) {
-  const deadline = Date.now() + NUMBER_TIMEOUT_MS
   return (formattedNumber: string, mobileNumber: string) => {
-    if (generation !== trackingGeneration || Date.now() > deadline || readConsentCookie() !== 'granted') return
+    if (generation !== trackingGeneration || readConsentCookie() !== 'granted') return
     const dialNumber = normalizeGoogleNumber(mobileNumber)
-    const displayNumber = typeof formattedNumber === 'string' ? formattedNumber.trim() : ''
-    const routing = dialNumber && normalizeGoogleNumber(displayNumber) === dialNumber
-      ? { dialNumber, displayNumber }
-      : null
-    void mutate(PHONE_ROUTING_KEY, routing, { revalidate: false })
+    if (!dialNumber) return
+
+    // The second callback argument is the dial target. Only show Google's
+    // formatted value if it represents that same number.
+    const displayNumber = normalizeGoogleNumber(formattedNumber) === dialNumber
+      ? formattedNumber.trim().replace(/^tel:/i, '').trim()
+      : dialNumber
+    void mutate(PHONE_ROUTING_KEY, { dialNumber, displayNumber }, { revalidate: false })
   }
 }
 
@@ -121,9 +130,12 @@ export function grantTracking(): Promise<void> {
       !callTrackingOrigins.includes(window.location.origin) ||
       readConsentCookie() !== 'granted') return Promise.resolve()
 
-  grantRequest ??= performGrant().catch(() => {
-    withdrawTracking()
-  })
+  if (!grantRequest) {
+    const generation = trackingGeneration
+    grantRequest = performGrant().catch(() => {
+      if (generation === trackingGeneration) withdrawTracking()
+    })
+  }
   return grantRequest
 }
 
