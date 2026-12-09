@@ -12,10 +12,10 @@ export function Hero() {
             id="hero-title"
             className="text-4xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl"
           >
-            Duguláselhárítás telefonos egyeztetéssel
+            Duguláselhárítás hét településen, a nap 24 órájában
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ivory/85 md:text-xl">
-            Eldugult a WC vagy a lefolyó? Mondja el telefonon, hol a gond. Az érkezés várható idejét a helyszín és az elérhetőség alapján egyeztetjük.
+            Eldugult a WC vagy a lefolyó? Hívjon, és telefonon egyeztetjük a kiszállást, a várható időpontot és a díjat.
           </p>
           <ul className="mt-5 space-y-2 text-sm font-semibold text-mint sm:text-base">
             <li className="flex items-center gap-2">

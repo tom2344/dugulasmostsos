@@ -5,7 +5,7 @@ import { callTrackingOrigins, isTrackingConfigured } from '@/lib/config/tracking
 import { grantTracking, readConsentCookie, withdrawTracking, writeConsentCookie, type ConsentState } from '@/lib/tracking/google'
 
 const trackingAvailable = isTrackingConfigured
-const action = 'min-h-11 rounded-md border border-line px-3 py-2 text-sm font-semibold hover:bg-mint/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
+const action = 'min-h-11 rounded-md border border-line px-2 py-2 text-sm font-semibold hover:bg-mint/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
 
 export function ConsentManager() {
   const [availableHere, setAvailableHere] = useState(false)
@@ -56,21 +56,21 @@ export function ConsentManager() {
     <>
       <button ref={trigger} type="button" className="underline underline-offset-4" onClick={showSettings} aria-expanded={open} aria-controls={open ? 'suti-beallitasok' : undefined}>Sütibeállítások</button>
       {open && (
-        <section id="suti-beallitasok" aria-labelledby="suti-cim" className="fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-40 mx-auto max-h-[60dvh] max-w-xl overflow-y-auto rounded-lg border border-line bg-canvas p-4 text-ink shadow-lg md:bottom-5" onKeyDown={(event) => { if (event.key === 'Escape') closePanel() }}>
+        <section id="suti-beallitasok" role="dialog" aria-modal="false" aria-labelledby="suti-cim" className="fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-40 mx-auto max-h-[55dvh] max-w-xl overflow-y-auto rounded-lg border border-line bg-canvas p-3 text-ink shadow-lg sm:p-4 md:bottom-5" onKeyDown={(event) => { if (event.key === 'Escape') closePanel() }}>
           <h2 id="suti-cim" ref={heading} tabIndex={-1} className="text-base font-bold">Sütik és hirdetési mérés</h2>
           {availableHere ? <>
-          <p className="mt-1 text-sm">Az Ön engedélyével a Google Ads méri a hirdetésből érkezett telefonhívásokat. A telefonos kapcsolatfelvétel minden beállítással működik. <a className="underline" href="/adatkezeles#sutik">Részletek a sütikről</a></p>
+          <p className="mt-1 text-sm leading-snug">Az Ön engedélyével a Google Ads méri a hirdetésből érkezett hívásokat. A hívás engedély nélkül is működik. <a className="underline" href="/adatkezeles#sutik">Részletek</a></p>
           {custom && (
             <div className="mt-3 border-t border-line pt-3 text-sm">
               <p>A szükséges beállítási süti megjegyzi a választását.</p>
               <label className="mt-2 flex items-center gap-2"><input type="checkbox" checked={ads} onChange={(event) => setAds(event.target.checked)} /> Hirdetési konverziómérés · Google Ads</label>
-              <button type="button" className={action + ' mt-2'} onClick={() => save(ads ? 'granted' : 'denied')}>Beállítások mentése</button>
+              <button type="button" className={action + ' mt-2 w-full'} onClick={() => save(ads ? 'granted' : 'denied')}>Beállítások mentése</button>
             </div>
           )}
-          <div className="mt-3 grid gap-2 sm:grid-cols-3">
+          <div className="mt-3 grid grid-cols-3 gap-2">
             <button type="button" className={action} onClick={() => save('granted')}>Elfogadom</button>
             <button type="button" className={action} onClick={() => save('denied')}>Elutasítom</button>
-            <button type="button" className={action} aria-expanded={custom} onClick={() => setCustom(!custom)}>Testreszabás</button>
+            <button type="button" className={action} aria-expanded={custom} onClick={() => setCustom(!custom)}>Beállítások</button>
           </div>
           </> : (
             <>

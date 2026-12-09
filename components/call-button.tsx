@@ -12,13 +12,19 @@ type CallButtonProps = {
 }
 
 const CALL_LABEL = 'Hívás most'
+
+// Readable form of the fallback number: +36303722894 -> +36 30 372 2894
+function formatHungarianNumber(value: string): string {
+  const match = /^\+36(\d{2})(\d{3})(\d{4})$/.exec(value)
+  return match ? `+36 ${match[1]} ${match[2]} ${match[3]}` : value
+}
 const UNAVAILABLE_LABEL = 'Hívás még nem elérhető'
 const baseClassName =
   'inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-2 px-6 text-base font-bold transition-colors'
 
 export function CallButton({ className }: CallButtonProps) {
   const { data: routing } = useSWR<PhoneRouting | null>(PHONE_ROUTING_KEY, null)
-  const displayNumber = routing?.displayNumber ?? businessConfig.fallbackPhoneE164
+  const displayNumber = routing?.displayNumber ?? formatHungarianNumber(businessConfig.fallbackPhoneE164)
   const dialNumber = routing?.dialNumber ?? (businessConfig.fallbackPhoneE164 || null)
 
   if (dialNumber === null) {
